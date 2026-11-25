@@ -21,6 +21,8 @@ export const seoGlobalContent = {
     'Eylül Çocuk Akademisi; 3-6 yaş sınıfları, Bütünleştirilmiş Eğitim Modeli (BEM), All Day English tam gün İngilizce, zengin etkinlik dünyası ve doğal beslenme anlayışıyla çocukları geleceğe hazırlar.',
   keywords: ['Kars anaokulu', 'Kars kreş', 'Eylül Çocuk Akademisi', 'okul öncesi eğitim', 'özel anaokulu Kars'],
   ogImage: '/images/okul-bina.jpg',
+  /** Google etiket kimlikleri: Google Ads (AW-…), Analytics (G-…), Tag Manager (GTM-…) */
+  googleTagIds: ['AW-625845988'],
   googleVerification: '',
   bingVerification: '',
   yandexVerification: '',

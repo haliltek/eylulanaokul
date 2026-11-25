@@ -74,7 +74,7 @@ const LABELS: Record<string, string> = {
   seo: 'SEO Ayarları (Google)', keywords: 'Anahtar Kelimeler', ogImage: 'Paylaşım Görseli (Google / WhatsApp / sosyal medya)', noindex: 'Bu sayfayı Google’da gösterme (noindex)',
   siteName: 'Site Adı', siteUrl: 'Sitenin Alan Adı (ör. https://eylulanaokulu.com.tr)', titleTemplate: 'Başlık Şablonu (%s = sayfa adı)', defaultTitle: 'Varsayılan Başlık',
   defaultDescription: 'Varsayılan Açıklama', googleVerification: 'Google Search Console Doğrulama Kodu', bingVerification: 'Bing Doğrulama Kodu',
-  yandexVerification: 'Yandex Doğrulama Kodu', allowIndexing: 'Site arama motorlarında görünsün',
+  yandexVerification: 'Yandex Doğrulama Kodu', googleTagIds: 'Google Etiket Kimlikleri (Ads AW-…, Analytics G-…, Tag Manager GTM-…)', allowIndexing: 'Site arama motorlarında görünsün',
   noLoginText: 'Giriş Adresi Yokken Gösterilecek Metin', helpTitle: 'Destek Başlığı', helpButtonText: 'Destek Butonu Yazısı', helpButtonLink: 'Destek Butonu Bağlantısı',
 };
 const HIDDEN = new Set(['id', 'dayId']);
@@ -277,7 +277,7 @@ function ListEditor({ k, schema, value, onChange, ctx, depth }: { k: string; sch
     setOpen(value.length);
   };
 
-  if (k === 'keywords') {
+  if (k === 'keywords' || k === 'googleTagIds') {
     return (
       <div>
         <div className="text-xs font-semibold text-slate-600 mb-1">{labelOf(k)}</div>
