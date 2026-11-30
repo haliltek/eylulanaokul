@@ -8,6 +8,7 @@
  */
 import type { CmsStore, BlogPostItem } from '../types/cms';
 import { createEmptySeoData } from './seo';
+import { activitiesContent } from '../data/content/activities';
 
 type Replacement = [from: string, to: string];
 interface Patch {
@@ -117,6 +118,33 @@ export const CONTENT_PATCHES: Patch[] = [
       ["Anaokuluna Alışma ve Oryantasyon Süreci Rehberi | Özel Eylül Anaokulu", "Anaokuluna Alışma ve Oryantasyon Rehberi | Eylül Çocuk"],
       ["3-6 Yaş Çocuklarda Yetenek ve İlgi Keşfi | Özel Eylül Anaokulu Kars", "3-6 Yaş Çocuklarda Yetenek ve İlgi Keşfi | Eylül Çocuk"],
     ],
+  },
+  {
+    // Etkinlikler sayfası 15 alana çıkarıldı: panelden kaydedilmiş listeye eksik yeni alanları ekle
+    id: '2026-11-etkinlik-15-alan',
+    replacements: [],
+    run: (store) => {
+      const page = (store.pages as Record<string, any> | undefined)?.activities;
+      if (!page || !Array.isArray(page.activities)) return false;
+      const have = new Set(page.activities.map((a: { id?: string }) => a?.id));
+      const missing = activitiesContent.activities.filter((a) => !have.has(a.id));
+      if (!missing.length) return false;
+      page.activities.push(...missing.map((a) => ({ ...a })));
+      return true;
+    },
+  },
+  {
+    // Varsayılan paylaşım görseli var olmayan bir dosyayı gösteriyordu
+    id: '2026-11-paylasim-gorseli',
+    replacements: [],
+    run: (store) => {
+      const g = (store.pages as Record<string, any> | undefined)?.seoGlobal;
+      if (!g) return false;
+      if (g.ogImage === '/images/okul-bina.jpg') g.ogImage = '/images/home-hero.png';
+      // Canonical, site haritası ve Google logosu gerçek alan adını kullansın
+      if (!g.siteUrl) g.siteUrl = 'https://eylulanaokulu.com.tr';
+      return true;
+    },
   },
 ];
 

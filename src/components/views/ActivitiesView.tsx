@@ -1,9 +1,10 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ActivitiesPageData } from '@/types/cms';
 import { list } from '@/lib/content';
+import { VideoEmbed } from '@/components/common/VideoEmbed';
 
 interface ActivitiesViewProps {
   data: ActivitiesPageData;
@@ -19,6 +20,12 @@ const ICONS = [
   { icon: 'music_note', color: 'text-primary' },
   { icon: 'smart_toy', color: 'text-secondary' },
   { icon: 'volunteer_activism', color: 'text-tertiary' },
+  { icon: 'translate', color: 'text-primary' },
+  { icon: 'music_note', color: 'text-secondary' },
+  { icon: 'skillet', color: 'text-tertiary' },
+  { icon: 'self_improvement', color: 'text-primary' },
+  { icon: 'auto_stories', color: 'text-secondary' },
+  { icon: 'extension', color: 'text-tertiary' },
 ];
 
 export const ActivitiesView: React.FC<ActivitiesViewProps> = ({ data }) => {
@@ -29,8 +36,17 @@ export const ActivitiesView: React.FC<ActivitiesViewProps> = ({ data }) => {
     icon: ICONS[i % ICONS.length].icon,
     iconColor: ICONS[i % ICONS.length].color,
     image: act.image,
+    videoUrl: (act as { videoUrl?: string }).videoUrl || '',
     alt: act.title,
   }));
+  const [video, setVideo] = useState<{ url: string; title: string; poster?: string } | null>(null);
+
+  useEffect(() => {
+    if (!video) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setVideo(null);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [video]);
 
   return (
     <div className="w-full bg-background">
@@ -73,7 +89,7 @@ export const ActivitiesView: React.FC<ActivitiesViewProps> = ({ data }) => {
               </div>
             </div>
 
-            {/* 3x3 Activity Cards Grid */}
+            {/* Etkinlik kartları */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter lg:gap-space-lg">
               {itemsToRender.map((item, idx) => (
                 <div
@@ -81,8 +97,24 @@ export const ActivitiesView: React.FC<ActivitiesViewProps> = ({ data }) => {
                   className="group bg-surface-container-lowest rounded-lg p-space-md shadow-[0_8px_24px_-4px_rgba(22,53,90,0.05),0_2px_6px_-1px_rgba(230,126,34,0.04)] hover:shadow-[0_16px_36px_-6px_rgba(13,59,102,0.12),0_4px_12px_-2px_rgba(230,126,34,0.08)] transition-all duration-300 flex flex-col items-center"
                 >
                   <div className="w-full aspect-[4/3] rounded-lg overflow-hidden bg-surface-container mb-space-md relative">
-                    {item.image && (
-                      <img className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" alt={item.alt} src={item.image} />
+                    {item.image ? (
+                      <img className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" alt={item.alt} src={item.image} loading="lazy" />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-secondary-fixed/50 via-surface-container to-tertiary-fixed/50">
+                        <span className={`material-symbols-outlined text-[72px] opacity-70 ${item.iconColor}`}>{item.icon}</span>
+                      </div>
+                    )}
+                    {item.videoUrl && (
+                      <button
+                        type="button"
+                        onClick={() => setVideo({ url: item.videoUrl, title: item.title, poster: item.image || undefined })}
+                        aria-label={`${item.title} videosunu izle`}
+                        className="absolute inset-0 flex items-center justify-center bg-black/10 hover:bg-black/25 transition-colors"
+                      >
+                        <span className="w-16 h-16 rounded-full bg-white/95 text-secondary flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                          <span className="material-symbols-outlined text-[40px]" style={{ fontVariationSettings: "'FILL' 1" }}>play_arrow</span>
+                        </span>
+                      </button>
                     )}
                     <div className="absolute top-3 right-3 w-9 h-9 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm flex items-center justify-center shadow-sm">
                       <span className={`material-symbols-outlined text-[20px] ${item.iconColor}`}>
@@ -96,6 +128,16 @@ export const ActivitiesView: React.FC<ActivitiesViewProps> = ({ data }) => {
                   <p className="font-body-sm text-body-sm text-on-surface-variant text-center mt-1">
                     {item.desc}
                   </p>
+                  {item.videoUrl && (
+                    <button
+                      type="button"
+                      onClick={() => setVideo({ url: item.videoUrl, title: item.title, poster: item.image || undefined })}
+                      className="mt-space-sm inline-flex items-center gap-1 text-secondary font-label-md text-label-md font-bold hover:underline"
+                    >
+                      <span className="material-symbols-outlined text-[20px]">smart_display</span>
+                      Videoyu İzle
+                    </button>
+                  )}
                 </div>
               ))}
             </div>
@@ -140,6 +182,26 @@ export const ActivitiesView: React.FC<ActivitiesViewProps> = ({ data }) => {
           </div>
         </div>
       </main>
+
+      {video && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={video.title}
+          className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={() => setVideo(null)}
+        >
+          <div className="w-full max-w-4xl" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between mb-3 text-white">
+              <h3 className="font-headline-sm text-headline-sm">{video.title}</h3>
+              <button type="button" onClick={() => setVideo(null)} aria-label="Kapat" className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center">
+                <span className="material-symbols-outlined">close</span>
+              </button>
+            </div>
+            <VideoEmbed url={video.url} poster={video.poster} />
+          </div>
+        </div>
+      )}
     </div>
   );
 };

@@ -5,6 +5,8 @@ import { FloatingActionButtons } from '@/components/common/FloatingActionButtons
 import { DecorativeLeaves } from '@/components/common/DecorativeLeaves';
 import { AnalyticsTracker } from '@/components/common/AnalyticsTracker';
 import { GoogleTags, MetaPixel } from '@/components/common/GoogleTags';
+import { StructuredData } from '@/components/common/StructuredData';
+import { siteBaseUrl } from '@/lib/seoMeta';
 import db from '@/lib/db';
 
 // İçerik yönetim panelinden anında güncellenir: sayfalar her istekte taze veriyle üretilir.
@@ -24,6 +26,13 @@ export default async function PublicLayout({
       {/* Google Ads / Analytics etiketleri */}
       <GoogleTags ids={seoGlobal.googleTagIds} />
       <MetaPixel ids={seoGlobal.metaPixelIds} />
+      <StructuredData
+        baseUrl={siteBaseUrl(seoGlobal)}
+        siteName={seoGlobal.siteName}
+        logo={seoGlobal.logoImage}
+        description={seoGlobal.defaultDescription}
+        settings={settings}
+      />
 
       {/* Canlı Ziyaretçi & Tıklama İzleyicisi */}
       <AnalyticsTracker />

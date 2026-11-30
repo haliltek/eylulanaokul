@@ -6,6 +6,9 @@ import { HomePageData } from '@/types/cms';
 import { list, hasLink } from '@/lib/content';
 
 import { VideoEmbed } from '@/components/common/VideoEmbed';
+import dynamic from 'next/dynamic';
+
+const PdfFlipbook = dynamic(() => import('@/components/common/PdfFlipbook').then((m) => m.PdfFlipbook), { ssr: false });
 
 const FEATURE_ICONS = [
   (<svg className="w-10 h-10 stroke-current" fill="none" strokeWidth="1.6" viewBox="0 0 24 24">
@@ -58,6 +61,8 @@ interface HomeViewProps {
 export const HomeView: React.FC<HomeViewProps> = ({ data }) => {
   const { hero, featureCards, advantages, dayVideo, discovery } = data;
   const [videoOpen, setVideoOpen] = React.useState(false);
+  const [bookletOpen, setBookletOpen] = React.useState(false);
+  const booklet = (dayVideo as { bookletPdf?: string } | undefined)?.bookletPdf || '';
 
   return (
     <div className="relative overflow-hidden">
@@ -160,55 +165,51 @@ export const HomeView: React.FC<HomeViewProps> = ({ data }) => {
         </section>
         {/* END: CorePillarsFeatures */}
 
-        {/* BEGIN: VideoFeatureCard */}
-        <section className="relative rounded-3xl overflow-hidden shadow-lg border border-amber-100" data-purpose="video-highlight-banner">
-          <div className="relative w-full h-52 sm:h-64 md:h-72 lg:h-80 group cursor-pointer" onClick={() => dayVideo?.videoUrl && setVideoOpen(true)}>
-            {/* Classroom Kids Playing Background Image */}
-            <img
-              alt={dayVideo?.imageAlt}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-              src={dayVideo?.image}
-            />
-            {/* Dark and warm gradient overlays for readability and warmth */}
+        {/* BEGIN: Eylül'de Bir Gün — bilgi kitapçığı (PDF flipbook) / video */}
+        <section className="relative rounded-3xl overflow-hidden shadow-lg border border-amber-100" data-purpose="booklet-highlight-banner">
+          <button
+            type="button"
+            className="relative block w-full h-52 sm:h-64 md:h-72 lg:h-80 group cursor-pointer text-left"
+            onClick={() => (booklet ? setBookletOpen(true) : dayVideo?.videoUrl && setVideoOpen(true))}
+            aria-label={booklet ? dayVideo?.buttonText || 'Bilgi kitapçığını aç' : `${dayVideo?.title || ''} videosunu izle`}
+          >
+            {dayVideo?.image && (
+              <img
+                alt={dayVideo?.imageAlt}
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                src={dayVideo?.image}
+              />
+            )}
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/20" />
-            {/* Carousel navigation arrows */}
-            <button
-              aria-label="Önceki Video"
-              className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-black/30 hover:bg-black/50 text-white flex items-center justify-center transition-all backdrop-blur-sm"
-              type="button"
-            >
-              <svg className="w-5 h-5 text-white/90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path d="M15 19l-7-7 7-7" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" />
-              </svg>
-            </button>
-            <button
-              aria-label="Sonraki Video"
-              className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-black/30 hover:bg-black/50 text-white flex items-center justify-center transition-all backdrop-blur-sm"
-              type="button"
-            >
-              <svg className="w-5 h-5 text-white/90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path d="M9 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" />
-              </svg>
-            </button>
-            {/* Center Interactive Video Play Icon */}
+            {/* Orta ikon: kitapçık varsa e-kitap, yoksa oynat */}
             <div className="absolute inset-0 flex items-center justify-center">
-              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white/80 hover:bg-white text-brand-orange flex items-center justify-center shadow-xl backdrop-blur-md animate-play transition-transform">
-                {/* Triangle Play Icon */}
-                <svg className="w-7 h-7 sm:w-8 sm:h-8 ml-1 fill-current" viewBox="0 0 24 24">
-                  <path d="M8 5v14l11-7z" />
-                </svg>
+              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white/85 group-hover:bg-white text-brand-orange flex items-center justify-center shadow-xl backdrop-blur-md animate-play transition-transform">
+                {booklet ? (
+                  <svg className="w-8 h-8 sm:w-10 sm:h-10" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.5C10.3 5.2 7.9 4.5 5 4.5c-.7 0-1.4 0-2 .1v14c.6-.1 1.3-.1 2-.1 2.9 0 5.3.7 7 2 1.7-1.3 4.1-2 7-2 .7 0 1.4 0 2 .1v-14c-.6-.1-1.3-.1-2-.1-2.9 0-5.3.7-7 2zm0 0v14" />
+                  </svg>
+                ) : (
+                  <svg className="w-7 h-7 sm:w-8 sm:h-8 ml-1 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                )}
               </div>
             </div>
-            {/* Video Text Overlay Content */}
-            <div className="absolute bottom-4 sm:bottom-6 left-6 sm:left-8 z-10 text-white">
-              <h2 className="text-xl sm:text-2xl font-bold tracking-tight drop-shadow-md">
-                {dayVideo?.title}
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-200 font-medium drop-shadow-sm mt-0.5">
-                {dayVideo?.subtitle}
-              </p>
+            <div className="absolute bottom-4 sm:bottom-6 left-6 sm:left-8 right-6 z-10 text-white flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+              <div>
+                <h2 className="text-xl sm:text-2xl font-bold tracking-tight drop-shadow-md">{dayVideo?.title}</h2>
+                <p className="text-xs sm:text-sm text-slate-200 font-medium drop-shadow-sm mt-0.5">{dayVideo?.subtitle}</p>
+              </div>
+              {booklet && dayVideo?.buttonText && (
+                <span className="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-accent group-hover:bg-brand-orange text-white text-xs sm:text-sm font-bold shadow-md">
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.5C10.3 5.2 7.9 4.5 5 4.5c-.7 0-1.4 0-2 .1v14c.6-.1 1.3-.1 2-.1 2.9 0 5.3.7 7 2 1.7-1.3 4.1-2 7-2 .7 0 1.4 0 2 .1v-14c-.6-.1-1.3-.1-2-.1-2.9 0-5.3.7-7 2zm0 0v14" />
+                  </svg>
+                  {dayVideo.buttonText}
+                </span>
+              )}
             </div>
-          </div>
+          </button>
         </section>
         {/* END: VideoFeatureCard */}
 
@@ -248,6 +249,9 @@ export const HomeView: React.FC<HomeViewProps> = ({ data }) => {
         {/* END: DiscoverySectionTeaser */}
       </main>
       {/* END: MainContent */}
+      {bookletOpen && booklet && (
+        <PdfFlipbook url={booklet} title={dayVideo?.title || 'Bilgi Kitapçığı'} onClose={() => setBookletOpen(false)} />
+      )}
       {videoOpen && dayVideo?.videoUrl && (
         <div className="fixed inset-0 z-[80] bg-black/80 flex items-center justify-center p-4" onClick={() => setVideoOpen(false)}>
           <div className="w-full max-w-4xl" onClick={(e) => e.stopPropagation()}>

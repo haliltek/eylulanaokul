@@ -28,10 +28,13 @@ export const homeContent = {
   ],
   dayVideo: {
     title: "Eylül'de Bir Gün",
-    subtitle: 'Okul yaşamımızı keşfedin.',
+    subtitle: 'Okul yaşamımıza bir çocuğun gözünden bakın.',
     image:
       'https://lh3.googleusercontent.com/aida-public/AB6AXuDMJOcMj_5ofmln-7zxjodxrkIggHEPizxtTm6fTxnlJg9orzRErxF4C5ICuonpZmqeFVsCoQN4U8gzVHTAyoWKzH6YVhlZxg2nyUAe7x8QfWnJJHPMtuZyG7g7DBiVPoyzftXbVbzN_TdtqPQIBPLU7VGIZvsWhBlNtYwxeF0QEa68LKcxh3xhE3DrgfO0l31wjXMOFnKZ3aCzvZTY8pmeNzQ1MZ2zu8brUXpubQfpQIsbqyZpma6h',
     imageAlt: 'Eylül Çocuk Akademisi sınıf içi etkinlikler ve oyun anları',
+    /** Sayfa çevirmeli kitapçık olarak açılan PDF (boşsa video gösterilir) */
+    bookletPdf: '/docs/eylulde-bir-gun.pdf',
+    buttonText: 'Bilgi Kitapçığımız için tıklayın',
     videoUrl: '',
   },
   discovery: {

@@ -14,13 +14,15 @@ const seo = (title: string, description: string, keywords: string[]): PageSeo =>
 
 export const seoGlobalContent = {
   siteName: 'Eylül Çocuk Akademisi Anaokulu',
-  siteUrl: '',
+  siteUrl: 'https://eylulanaokulu.com.tr',
   titleTemplate: '%s | Eylül Çocuk Akademisi',
   defaultTitle: 'Eylül Çocuk Akademisi Anaokulu | Güvenle Bugüne, Umutla Yarına',
   defaultDescription:
     'Eylül Çocuk Akademisi; 3-6 yaş sınıfları, Bütünleştirilmiş Eğitim Modeli (BEM), All Day English tam gün İngilizce, zengin etkinlik dünyası ve doğal beslenme anlayışıyla çocukları geleceğe hazırlar.',
   keywords: ['Kars anaokulu', 'Kars kreş', 'Eylül Çocuk Akademisi', 'okul öncesi eğitim', 'özel anaokulu Kars'],
-  ogImage: '/images/okul-bina.jpg',
+  ogImage: '/images/home-hero.png',
+  /** Google arama sonuçlarındaki kurum logosu (kare, en az 112x112 piksel) */
+  logoImage: '/images/logo-original.jpg',
   /** Google etiket kimlikleri: Google Ads (AW-…), Analytics (G-…), Tag Manager (GTM-…) */
   googleTagIds: ['AW-625845988'],
   /** Meta (Facebook/Instagram) Pixel kimlikleri */

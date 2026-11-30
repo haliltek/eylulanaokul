@@ -14,7 +14,7 @@ export async function getSeoGlobal(): Promise<Global> {
 
 /** Sitenin mutlak adresi (sitemap, canonical ve paylaşım görselleri için). */
 export function siteBaseUrl(g: Global): string {
-  const raw = (g.siteUrl || process.env.NEXT_PUBLIC_APP_URL || 'http://142.93.104.78:8089').trim();
+  const raw = (g.siteUrl || 'https://eylulanaokulu.com.tr').trim();
   return raw.replace(/\/+$/, '');
 }
 

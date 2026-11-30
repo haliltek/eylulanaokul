@@ -27,7 +27,7 @@ const LABELS: Record<string, string> = {
   // Anasayfa
   hero: 'Üst Karşılama Alanı', quotePart1: 'Slogan 1. satır', quotePart2: 'Slogan 2. satır', quotePart3: 'Slogan 3. satır', quotePart4: 'Slogan 4. satır',
   ctaPrimaryText: 'Buton Yazısı', ctaPrimaryLink: 'Buton Bağlantısı', featureCards: 'Eğitim Kartları (5’li)', advantages: 'Avantajlar Satırı',
-  dayVideo: '“Eylül’de Bir Gün” Video Alanı', discovery: '“Her Çocuk Bir Keşif” Bölümü',
+  dayVideo: '“Eylül’de Bir Gün” Bölümü (Kitapçık / Video)', bookletPdf: 'Bilgi Kitapçığı (PDF dosyası)', discovery: '“Her Çocuk Bir Keşif” Bölümü',
   // Hakkımızda
   stats: 'İstatistik Kartları', valuesTitle: 'Değerler Başlığı', values: 'Değer Kartları', showcase: 'Alt Vitrin (Görsel + Söz)',
   // Okulumuz
@@ -74,7 +74,7 @@ const LABELS: Record<string, string> = {
   seo: 'SEO Ayarları (Google)', keywords: 'Anahtar Kelimeler', ogImage: 'Paylaşım Görseli (Google / WhatsApp / sosyal medya)', noindex: 'Bu sayfayı Google’da gösterme (noindex)',
   siteName: 'Site Adı', siteUrl: 'Sitenin Alan Adı (ör. https://eylulanaokulu.com.tr)', titleTemplate: 'Başlık Şablonu (%s = sayfa adı)', defaultTitle: 'Varsayılan Başlık',
   defaultDescription: 'Varsayılan Açıklama', googleVerification: 'Google Search Console Doğrulama Kodu', bingVerification: 'Bing Doğrulama Kodu',
-  yandexVerification: 'Yandex Doğrulama Kodu', metaPixelIds: 'Meta (Facebook/Instagram) Pixel Kimlikleri', googleTagIds: 'Google Etiket Kimlikleri (Ads AW-…, Analytics G-…, Tag Manager GTM-…)', allowIndexing: 'Site arama motorlarında görünsün',
+  yandexVerification: 'Yandex Doğrulama Kodu', logoImage: 'Google Arama Logosu (kare, en az 112x112 piksel)', metaPixelIds: 'Meta (Facebook/Instagram) Pixel Kimlikleri', googleTagIds: 'Google Etiket Kimlikleri (Ads AW-…, Analytics G-…, Tag Manager GTM-…)', allowIndexing: 'Site arama motorlarında görünsün',
   noLoginText: 'Giriş Adresi Yokken Gösterilecek Metin', helpTitle: 'Destek Başlığı', helpButtonText: 'Destek Butonu Yazısı', helpButtonLink: 'Destek Butonu Bağlantısı',
 };
 const HIDDEN = new Set(['id', 'dayId']);
@@ -89,7 +89,7 @@ const labelOf = (k: string) => LABELS[k] || humanize(k);
 
 const kindOf = (key: string): 'image' | 'video' | 'file' | 'link' | 'long' | 'text' => {
   if (/videoUrl$/i.test(key)) return 'video';
-  if (key === 'file') return 'file';
+  if (key === 'file' || /Pdf$/.test(key)) return 'file';
   if (/(^image$|Image$|^thumbnail$|^coverImage$)/.test(key)) return 'image';
   if (key === 'siteUrl') return 'text';
   if (/(^link$|^href$|Link$|Url$|^url$)/.test(key)) return 'link';
