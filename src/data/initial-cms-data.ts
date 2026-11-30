@@ -863,7 +863,7 @@ export const initialCmsData: CmsStore = {
         "status": "published",
         "views": 0,
         "seo": {
-          "metaTitle": "Kars'ta Doğru Anaokulu Seçimi Rehberi | Özel Eylül Anaokulu",
+          "metaTitle": "Kars'ta Doğru Anaokulu Seçimi Rehberi | Eylül Çocuk Akademisi",
           "metaDescription": "Kars'ta anaokulu ve kreş seçerken nelere dikkat edilmeli? Fiziksel imkanlar, BEM eğitim modeli ve Kars kreş tavsiyeleri Özel Eylül Anaokulu blogunda.",
           "focusKeyword": "kars anaokulu seçimi",
           "seoScore": 96
@@ -887,7 +887,7 @@ export const initialCmsData: CmsStore = {
         "status": "published",
         "views": 0,
         "seo": {
-          "metaTitle": "Bütünleştirilmiş Eğitim Modeli (BEM) Nedir? | Özel Eylül Anaokulu",
+          "metaTitle": "Bütünleştirilmiş Eğitim Modeli (BEM) Nedir? | Eylül Çocuk",
           "metaDescription": "Özel Eylül Anaokulu'nun özgün Bütünleştirilmiş Eğitim Modeli (BEM) ile 3-6 yaş çok yönlü gelişim aşamaları ve erken çocukluk pedagojisi.",
           "focusKeyword": "bütünleştirilmiş eğitim modeli bem",
           "seoScore": 98
@@ -911,7 +911,7 @@ export const initialCmsData: CmsStore = {
         "status": "published",
         "views": 0,
         "seo": {
-          "metaTitle": "Erken Çocuklukta All Day English Çift Dilli Eğitim | Özel Eylül Anaokulu",
+          "metaTitle": "All Day English ile Erken Yaşta Çift Dilli Eğitim | Eylül Çocuk",
           "metaDescription": "Okul öncesinde All Day English çift dilli eğitim yöntemi nasıl çalışır? Kars Özel Eylül Anaokulu İngilizce etkinlikleri ve dil edinimi rehberi.",
           "focusKeyword": "all day english okul öncesi",
           "seoScore": 95
@@ -935,7 +935,7 @@ export const initialCmsData: CmsStore = {
         "status": "published",
         "views": 0,
         "seo": {
-          "metaTitle": "Kars Anaokulu Doğal ve Dengeli Beslenme Menüsü | Özel Eylül Anaokulu",
+          "metaTitle": "Kars Anaokulunda Doğal ve Dengeli Beslenme | Eylül Çocuk",
           "metaDescription": "Özel Eylül Anaokulu çocuk beslenmesi ilkeleri: Diyetisyen kontrollü sıcak öğünler, organik Kars ürünleri ve bağışıklık güçlendirici menüler.",
           "focusKeyword": "kars anaokulu beslenme menüsü",
           "seoScore": 94
@@ -959,7 +959,7 @@ export const initialCmsData: CmsStore = {
         "status": "published",
         "views": 0,
         "seo": {
-          "metaTitle": "Anaokuluna Alışma ve Oryantasyon Süreci Rehberi | Özel Eylül Anaokulu",
+          "metaTitle": "Anaokuluna Alışma ve Oryantasyon Rehberi | Eylül Çocuk",
           "metaDescription": "Anaokuluna başlarken ayrılık kaygısıyla baş etme yöntemleri, güvenli bağlanma ve Özel Eylül Anaokulu kademeli oryantasyon süreci.",
           "focusKeyword": "anaokulu oryantasyon süreci",
           "seoScore": 97
@@ -983,7 +983,7 @@ export const initialCmsData: CmsStore = {
         "status": "published",
         "views": 0,
         "seo": {
-          "metaTitle": "3-6 Yaş Çocuklarda Yetenek ve İlgi Keşfi | Özel Eylül Anaokulu Kars",
+          "metaTitle": "3-6 Yaş Çocuklarda Yetenek ve İlgi Keşfi | Eylül Çocuk",
           "metaDescription": "Okul öncesinde piyano, satranç, jimnastik ve robotik kodlama ile yetenek keşfi nasıl yapılır? Kars Özel Eylül Anaokulu atölye modelleri.",
           "focusKeyword": "çocuklarda yetenek keşfi anaokulu",
           "seoScore": 96

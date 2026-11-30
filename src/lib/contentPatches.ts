@@ -95,6 +95,29 @@ export const CONTENT_PATCHES: Patch[] = [
       return true;
     },
   },
+  {
+    // SEO taramasında görülen kısa/uzun meta açıklama ve başlıkların düzeltilmesi (panelden değiştirilmişlere dokunmaz)
+    id: '2026-11-seo-meta-uzunluklari',
+    replacements: [
+      ["Eylül Çocuk Akademisi; 3-6 yaş sınıfları, Bütünleştirilmiş Eğitim Modeli (BEM), All Day English tam gün İngilizce, zengin etkinlik dünyası ve doğal beslenmeyle geleceğe sevgiyle hazırlar.", "Kars Eylül Çocuk Akademisi: 3-6 yaş sınıfları, BEM eğitim modeli, tam gün İngilizce, zengin etkinlikler ve doğal beslenmeyle çocuklarınızı geleceğe hazırlar."],
+      ["Aydınlık sınıflarımız, masal köşemiz, doğal çim bahçemiz ve tanıtım videolarıyla okulumuzu keşfedin.", "Aydınlık sınıflarımız, masal ve oyun köşemiz, sanat alanımız, doğal çim bahçemiz ve tanıtım videolarıyla Eylül Çocuk Akademisi'ni yakından tanıyın."],
+      ["Okulumuzda hazır gıda kullanılmaz. Diyetisyen onaylı, her sabah taze pişirilen haftalık yemek menümüzü inceleyin.", "Okulumuzda hazır gıda kullanılmaz. Diyetisyen onaylı, her sabah taze pişirilen haftalık yemek menümüzü ve doğal beslenme ilkelerimizi inceleyin."],
+      ["Duyurular, etkinlik takvimi, yemek menüsü ve okul-aile iletişimiyle velilerimiz için bilgi rehberi.", "Duyurular, etkinlik takvimi, ders programı, yemek menüsü ve okul-aile iletişimi: Eylül Çocuk Akademisi velileri için bilgi rehberi."],
+      ["2026 - 2027 dönemi ön kayıtları başladı. Kolay kayıt süreci, okul ziyareti planlama ve bilgi talep formu.", "Eylül Çocuk Akademisi 2026 - 2027 dönemi ön kayıtları başladı. Kayıt adımları, okul ziyareti planlama ve ön başvuru formu bu sayfada."],
+      ["Adresimiz, telefon numaramız, harita ve okul yönetimine doğrudan ulaşabileceğiniz iletişim formu.", "Eylül Çocuk Akademisi Kars adresi, telefon numarası, yol tarifi ve okul yönetimine doğrudan ulaşabileceğiniz iletişim ve randevu formu."],
+      ["Öğrencilerimizin müzik, sanat, drama ve İngilizce etkinliklerinden videolar.", "Eylül Çocuk Akademisi öğrencilerinin müzik, sanat, drama, jimnastik ve İngilizce etkinliklerinden okulda çekilmiş videoları izleyin."],
+      ["3, 4 ve 5 yaş gruplarımızın haftalık etkinlik, İngilizce ve gelişim ders programı.", "Eylül Çocuk Akademisi 3, 4 ve 5 yaş gruplarının haftalık ders programı: etkinlikler, İngilizce, branş dersleri ve gelişim çalışmaları."],
+      ["Diyetisyen onaylı, taze ve doğal aylık yemek menüsü takvimimiz.", "Eylül Çocuk Akademisi aylık yemek listesi: diyetisyen onaylı, her gün taze pişirilen, hazır gıda içermeyen kahvaltı, öğle ve ikindi menüleri."],
+      ["Okul öncesi eğitim, BEM yaklaşımı, beslenme ve çocuk gelişimi üzerine rehber yazılar.", "Okul öncesi eğitim, BEM yaklaşımı, erken yaşta İngilizce, beslenme ve çocuk gelişimi üzerine Eylül Çocuk Akademisi'nden ailelere rehber yazılar."],
+      ["Veli portalımız çalışma aşamasındadır.", "Eylül Çocuk Akademisi veli portalı çalışma aşamasındadır. Portal kullanıma açıldığında velilerimize ayrıca bilgilendirme yapılacaktır."],
+      ["Erken Çocuklukta All Day English Çift Dilli Eğitim | Özel Eylül Anaokulu", "All Day English ile Erken Yaşta Çift Dilli Eğitim | Eylül Çocuk"],
+      ["Kars'ta Doğru Anaokulu Seçimi Rehberi | Özel Eylül Anaokulu", "Kars'ta Doğru Anaokulu Seçimi Rehberi | Eylül Çocuk Akademisi"],
+      ["Bütünleştirilmiş Eğitim Modeli (BEM) Nedir? | Özel Eylül Anaokulu", "Bütünleştirilmiş Eğitim Modeli (BEM) Nedir? | Eylül Çocuk"],
+      ["Kars Anaokulu Doğal ve Dengeli Beslenme Menüsü | Özel Eylül Anaokulu", "Kars Anaokulunda Doğal ve Dengeli Beslenme | Eylül Çocuk"],
+      ["Anaokuluna Alışma ve Oryantasyon Süreci Rehberi | Özel Eylül Anaokulu", "Anaokuluna Alışma ve Oryantasyon Rehberi | Eylül Çocuk"],
+      ["3-6 Yaş Çocuklarda Yetenek ve İlgi Keşfi | Özel Eylül Anaokulu Kars", "3-6 Yaş Çocuklarda Yetenek ve İlgi Keşfi | Eylül Çocuk"],
+    ],
+  },
 ];
 
 /** Bir değerin içindeki tüm metinlerde değişiklikleri uygular; değişiklik olduysa true döner. */

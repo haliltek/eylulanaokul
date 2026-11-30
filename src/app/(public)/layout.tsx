@@ -4,7 +4,7 @@ import { SiteFooter } from '@/components/layout/SiteFooter';
 import { FloatingActionButtons } from '@/components/common/FloatingActionButtons';
 import { DecorativeLeaves } from '@/components/common/DecorativeLeaves';
 import { AnalyticsTracker } from '@/components/common/AnalyticsTracker';
-import { GoogleTags } from '@/components/common/GoogleTags';
+import { GoogleTags, MetaPixel } from '@/components/common/GoogleTags';
 import db from '@/lib/db';
 
 // İçerik yönetim panelinden anında güncellenir: sayfalar her istekte taze veriyle üretilir.
@@ -23,6 +23,7 @@ export default async function PublicLayout({
     <div className="min-h-screen flex flex-col bg-[#FEFAF2] text-slate-800 font-sans antialiased relative selection:bg-[#E5880B] selection:text-white overflow-x-hidden">
       {/* Google Ads / Analytics etiketleri */}
       <GoogleTags ids={seoGlobal.googleTagIds} />
+      <MetaPixel ids={seoGlobal.metaPixelIds} />
 
       {/* Canlı Ziyaretçi & Tıklama İzleyicisi */}
       <AnalyticsTracker />

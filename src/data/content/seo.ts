@@ -23,6 +23,8 @@ export const seoGlobalContent = {
   ogImage: '/images/okul-bina.jpg',
   /** Google etiket kimlikleri: Google Ads (AW-…), Analytics (G-…), Tag Manager (GTM-…) */
   googleTagIds: ['AW-625845988'],
+  /** Meta (Facebook/Instagram) Pixel kimlikleri */
+  metaPixelIds: ['446213893986683'],
   googleVerification: '',
   bingVerification: '',
   yandexVerification: '',
@@ -32,7 +34,7 @@ export const seoGlobalContent = {
 export const PAGE_SEO = {
   home: seo(
     'Eylül Çocuk Akademisi Anaokulu | Güvenle Bugüne, Umutla Yarına',
-    'Eylül Çocuk Akademisi; 3-6 yaş sınıfları, Bütünleştirilmiş Eğitim Modeli (BEM), All Day English tam gün İngilizce, zengin etkinlik dünyası ve doğal beslenmeyle geleceğe sevgiyle hazırlar.',
+    'Kars Eylül Çocuk Akademisi: 3-6 yaş sınıfları, BEM eğitim modeli, tam gün İngilizce, zengin etkinlikler ve doğal beslenmeyle çocuklarınızı geleceğe hazırlar.',
     ['Kars anaokulu', 'Kars kreş', 'özel anaokulu Kars', 'Eylül Çocuk Akademisi'],
   ),
   about: seo(
@@ -42,7 +44,7 @@ export const PAGE_SEO = {
   ),
   campus: seo(
     'Okulumuz & Kampüsümüz | Eylül Çocuk Akademisi Anaokulu',
-    'Aydınlık sınıflarımız, masal köşemiz, doğal çim bahçemiz ve tanıtım videolarıyla okulumuzu keşfedin.',
+    'Aydınlık sınıflarımız, masal ve oyun köşemiz, sanat alanımız, doğal çim bahçemiz ve tanıtım videolarıyla Eylül Çocuk Akademisi\'ni yakından tanıyın.',
     ['Kars anaokulu kampüs', 'anaokulu sınıfları', 'anaokulu bahçesi'],
   ),
   bem: seo(
@@ -62,43 +64,43 @@ export const PAGE_SEO = {
   ),
   nutrition: seo(
     'Doğal ve Dengeli Beslenme & Haftalık Menü | Eylül Çocuk Akademisi',
-    'Okulumuzda hazır gıda kullanılmaz. Diyetisyen onaylı, her sabah taze pişirilen haftalık yemek menümüzü inceleyin.',
+    'Okulumuzda hazır gıda kullanılmaz. Diyetisyen onaylı, her sabah taze pişirilen haftalık yemek menümüzü ve doğal beslenme ilkelerimizi inceleyin.',
     ['anaokulu yemek menüsü', 'çocuk beslenmesi', 'haftalık yemek listesi'],
   ),
   parents: seo(
     'Velilerimiz İçin | Eylül Çocuk Akademisi Anaokulu',
-    'Duyurular, etkinlik takvimi, yemek menüsü ve okul-aile iletişimiyle velilerimiz için bilgi rehberi.',
+    'Duyurular, etkinlik takvimi, ders programı, yemek menüsü ve okul-aile iletişimi: Eylül Çocuk Akademisi velileri için bilgi rehberi.',
     ['veli rehberi', 'okul aile iletişimi', 'anaokulu duyurular'],
   ),
   enrollment: seo(
     'Kayıt ve Başvuru | Eylül Çocuk Akademisi Anaokulu',
-    '2026 - 2027 dönemi ön kayıtları başladı. Kolay kayıt süreci, okul ziyareti planlama ve bilgi talep formu.',
+    'Eylül Çocuk Akademisi 2026 - 2027 dönemi ön kayıtları başladı. Kayıt adımları, okul ziyareti planlama ve ön başvuru formu bu sayfada.',
     ['anaokulu kayıt', 'Kars anaokulu kayıt', 'ön kayıt 2026-2027'],
   ),
   contact: seo(
     'İletişim & Randevu | Eylül Çocuk Akademisi Anaokulu',
-    'Adresimiz, telefon numaramız, harita ve okul yönetimine doğrudan ulaşabileceğiniz iletişim formu.',
+    'Eylül Çocuk Akademisi Kars adresi, telefon numarası, yol tarifi ve okul yönetimine doğrudan ulaşabileceğiniz iletişim ve randevu formu.',
     ['Eylül Çocuk Akademisi iletişim', 'Kars anaokulu adres', 'okul ziyareti randevu'],
   ),
   videos: seo(
     'Etkinlik Videoları | Eylül Çocuk Akademisi',
-    'Öğrencilerimizin müzik, sanat, drama ve İngilizce etkinliklerinden videolar.',
+    'Eylül Çocuk Akademisi öğrencilerinin müzik, sanat, drama, jimnastik ve İngilizce etkinliklerinden okulda çekilmiş videoları izleyin.',
     ['anaokulu etkinlik videoları', 'okul öncesi etkinlik'],
   ),
   schedule: seo(
     'Ders Programı | Eylül Çocuk Akademisi',
-    '3, 4 ve 5 yaş gruplarımızın haftalık etkinlik, İngilizce ve gelişim ders programı.',
+    'Eylül Çocuk Akademisi 3, 4 ve 5 yaş gruplarının haftalık ders programı: etkinlikler, İngilizce, branş dersleri ve gelişim çalışmaları.',
     ['anaokulu ders programı', 'haftalık ders programı'],
   ),
   meals: seo(
     'Aylık Yemek Listesi | Eylül Çocuk Akademisi',
-    'Diyetisyen onaylı, taze ve doğal aylık yemek menüsü takvimimiz.',
+    'Eylül Çocuk Akademisi aylık yemek listesi: diyetisyen onaylı, her gün taze pişirilen, hazır gıda içermeyen kahvaltı, öğle ve ikindi menüleri.',
     ['anaokulu aylık yemek listesi', 'çocuk menüsü'],
   ),
   blogPage: seo(
     'Eğitim & Ebeveynlik Blogu | Eylül Çocuk Akademisi',
-    'Okul öncesi eğitim, BEM yaklaşımı, beslenme ve çocuk gelişimi üzerine rehber yazılar.',
+    'Okul öncesi eğitim, BEM yaklaşımı, erken yaşta İngilizce, beslenme ve çocuk gelişimi üzerine Eylül Çocuk Akademisi\'nden ailelere rehber yazılar.',
     ['okul öncesi eğitim blog', 'çocuk gelişimi', 'ebeveynlik rehberi'],
   ),
-  portal: { ...seo('Veli Portalı | Eylül Çocuk Akademisi', 'Veli portalımız çalışma aşamasındadır.', []), noindex: true },
+  portal: { ...seo('Veli Portalı | Eylül Çocuk Akademisi', 'Eylül Çocuk Akademisi veli portalı çalışma aşamasındadır. Portal kullanıma açıldığında velilerimize ayrıca bilgilendirme yapılacaktır.', []), noindex: true },
 };

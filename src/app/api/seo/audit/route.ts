@@ -49,7 +49,7 @@ function auditHtml(path: string, fallbackTitle: string, html: string, status: nu
   const lang = /<html\b[^>]*\blang=["'][^"']+["']/i.test(html);
   const h1Count = (html.match(/<h1\b/gi) || []).length;
   const imgs = html.match(/<img\b[^>]*>/gi) || [];
-  const missingAlt = imgs.filter((t) => !/\balt=["'][^"']+["']/i.test(t) && !/aria-hidden=["']true["']/i.test(t)).length;
+  const missingAlt = imgs.filter((t) => !/\balt=["'][^"']*["']/i.test(t) && !/aria-hidden=["']true["']/i.test(t)).length;
   const indexable = status === 200 && !robots.includes('noindex');
 
   const checks: [boolean, string][] = [
@@ -59,7 +59,7 @@ function auditHtml(path: string, fallbackTitle: string, html: string, status: nu
     [!!desc, 'Meta açıklama (description) yok'],
     [desc.length >= 110 && desc.length <= 165, `Meta açıklama ${desc.length} karakter (önerilen 110-165)`],
     [h1Count === 1, h1Count === 0 ? 'H1 başlığı yok' : `${h1Count} adet H1 var (1 olmalı)`],
-    [missingAlt === 0, `${missingAlt} görselde alternatif metin (alt) yok`],
+    [missingAlt === 0, `${missingAlt} görselde alternatif metin (alt) etiketi yok`],
     [canonical, 'Canonical etiketi yok'],
     [indexable, 'Sayfa arama motorlarına kapalı (noindex)'],
     [lang, 'HTML dil (lang) etiketi yok'],
