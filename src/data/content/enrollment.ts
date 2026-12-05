@@ -28,6 +28,7 @@ export const enrollmentContent = {
   },
   quickCall: {
     title: 'Sizi Arayalım',
+    kvkkText: 'Talebim için benimle iletişime geçilmesini kabul ediyorum.',
     text: 'Bilgilerinizi bırakın; koordinatörümüz aynı gün içinde sizi arayıp eğitim programımız ve kayıt şartları hakkında detaylı bilgi versin.',
     namePlaceholder: 'Adınız Soyadınız',
     phonePlaceholder: 'Telefon Numaranız (05XX)',

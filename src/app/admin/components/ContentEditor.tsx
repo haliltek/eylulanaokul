@@ -74,7 +74,7 @@ const LABELS: Record<string, string> = {
   seo: 'SEO Ayarları (Google)', keywords: 'Anahtar Kelimeler', ogImage: 'Paylaşım Görseli (Google / WhatsApp / sosyal medya)', noindex: 'Bu sayfayı Google’da gösterme (noindex)',
   siteName: 'Site Adı', siteUrl: 'Sitenin Alan Adı (ör. https://eylulanaokulu.com.tr)', titleTemplate: 'Başlık Şablonu (%s = sayfa adı)', defaultTitle: 'Varsayılan Başlık',
   defaultDescription: 'Varsayılan Açıklama', googleVerification: 'Google Search Console Doğrulama Kodu', bingVerification: 'Bing Doğrulama Kodu',
-  yandexVerification: 'Yandex Doğrulama Kodu', logoImage: 'Google Arama Logosu (kare, en az 112x112 piksel)', metaPixelIds: 'Meta (Facebook/Instagram) Pixel Kimlikleri', googleTagIds: 'Google Etiket Kimlikleri (Ads AW-…, Analytics G-…, Tag Manager GTM-…)', allowIndexing: 'Site arama motorlarında görünsün',
+  yandexVerification: 'Yandex Doğrulama Kodu', body: 'Metin (## ara başlık, - madde; {okul_adi} {adres} {telefon} {eposta} {web} otomatik doldurulur)', updatedAt: 'Son Güncelleme Tarihi', logoImage: 'Google Arama Logosu (kare, en az 112x112 piksel)', metaPixelIds: 'Meta (Facebook/Instagram) Pixel Kimlikleri', googleTagIds: 'Google Etiket Kimlikleri (Ads AW-…, Analytics G-…, Tag Manager GTM-…)', allowIndexing: 'Site arama motorlarında görünsün',
   noLoginText: 'Giriş Adresi Yokken Gösterilecek Metin', helpTitle: 'Destek Başlığı', helpButtonText: 'Destek Butonu Yazısı', helpButtonLink: 'Destek Butonu Bağlantısı',
 };
 const HIDDEN = new Set(['id', 'dayId']);
@@ -93,7 +93,7 @@ const kindOf = (key: string): 'image' | 'video' | 'file' | 'link' | 'long' | 'te
   if (/(^image$|Image$|^thumbnail$|^coverImage$)/.test(key)) return 'image';
   if (key === 'siteUrl') return 'text';
   if (/(^link$|^href$|Link$|Url$|^url$)/.test(key)) return 'link';
-  if (/(^description$|^desc$|^text$|^content$|^answer$|^about$|Text$|^quote$|^noteText$|^excerpt$|^allergyNote$|^defaultDescription$)/.test(key)) return 'long';
+  if (/(^description$|^desc$|^text$|^content$|^answer$|^about$|Text$|^quote$|^noteText$|^excerpt$|^allergyNote$|^defaultDescription$|^body$|^note$)/.test(key)) return 'long';
   return 'text';
 };
 

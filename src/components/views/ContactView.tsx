@@ -1,6 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { submitLead } from '@/lib/leadClient';
+import { KvkkConsent, LeadHiddenFields, useFormError } from '@/components/common/LeadFormExtras';
 import Link from 'next/link';
 import { ContactPageData } from '@/types/cms';
 
@@ -18,39 +21,27 @@ export const ContactView: React.FC<ContactViewProps> = ({ data }) => {
   const [kvkkAccepted, setKvkkAccepted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [error, setError] = useFormError();
+  const router = useRouter();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!fullName || !phone || !kvkkAccepted) return;
-
     setSubmitting(true);
-    try {
-      const res = await fetch('/api/crm', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          parentName: fullName,
-          phone,
-          email,
-          notes: message || 'İletişim sayfasından Bize Yazın formuyla mesaj gönderildi.',
-          source: 'contact_page_form',
-        }),
-      });
-      const json = await res.json();
-      if (json.success) {
-        setShowSuccessModal(true);
-        setFullName('');
-        setPhone('');
-        setEmail('');
-        setMessage('');
-        setKvkkAccepted(false);
-      } else {
-        alert(`Hata: ${json.error || 'Mesaj iletilemedi'}`);
-      }
-    } catch (err: any) {
-      alert(`Bağlantı hatası: ${err.message}`);
-    } finally {
-      setSubmitting(false);
+    setError('');
+    const res = await submitLead('iletisim_formu', {
+      parentName: fullName,
+      phone,
+      email,
+      kvkk: kvkkAccepted,
+      notes: message || 'İletişim sayfasındaki formdan mesaj gönderildi.',
+      website: ((e.currentTarget as HTMLFormElement).elements.namedItem('website') as HTMLInputElement | null)?.value || '',
+    });
+    setSubmitting(false);
+    if (res.ok) {
+      router.push('/tesekkurler?form=iletisim_formu');
+    } else {
+      setError(res.error || 'Gönderim tamamlanamadı.');
     }
   };
 
@@ -275,14 +266,19 @@ export const ContactView: React.FC<ContactViewProps> = ({ data }) => {
                   </p>
                 </div>
 
-                <form onSubmit={handleSubmit} className="space-y-4">
+                <form method="post" action="/api/crm" onSubmit={handleSubmit} className="space-y-4 relative">
+                  <LeadHiddenFields formName="iletisim_formu" />
                   <div>
                     <label className="block font-label-sm text-label-sm text-on-surface mb-1 font-semibold">
                       {formIntro?.nameLabel}
                     </label>
                     <input
                       type="text"
+                      name="parentName"
+                      autoComplete="name"
                       required
+                      minLength={2}
+                      maxLength={80}
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                       placeholder={formIntro?.namePlaceholder}
@@ -296,7 +292,13 @@ export const ContactView: React.FC<ContactViewProps> = ({ data }) => {
                     </label>
                     <input
                       type="tel"
+                      name="phone"
+                      autoComplete="tel"
+                      inputMode="tel"
                       required
+                      minLength={10}
+                      maxLength={20}
+                      title="Lütfen telefon numaranızı yazın (ör. 05xx xxx xx xx)"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder={formIntro?.phonePlaceholder}
@@ -310,6 +312,9 @@ export const ContactView: React.FC<ContactViewProps> = ({ data }) => {
                     </label>
                     <input
                       type="email"
+                      name="email"
+                      autoComplete="email"
+                      maxLength={120}
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder={formIntro?.emailPlaceholder}
@@ -323,6 +328,8 @@ export const ContactView: React.FC<ContactViewProps> = ({ data }) => {
                     </label>
                     <textarea
                       rows={4}
+                      name="notes"
+                      maxLength={2000}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder={formIntro?.messagePlaceholder}
@@ -330,19 +337,13 @@ export const ContactView: React.FC<ContactViewProps> = ({ data }) => {
                     ></textarea>
                   </div>
 
-                  <div className="flex items-start gap-2.5 pt-1">
-                    <input
-                      type="checkbox"
-                      id="kvkk"
-                      required
-                      checked={kvkkAccepted}
-                      onChange={(e) => setKvkkAccepted(e.target.checked)}
-                      className="mt-1 rounded text-secondary-container focus:ring-secondary-container cursor-pointer"
-                    />
-                    <label htmlFor="kvkk" className="font-body-sm text-xs text-on-surface-variant cursor-pointer leading-tight">
-                      {formIntro?.kvkkText}
-                    </label>
-                  </div>
+                  <KvkkConsent id="kvkk" checked={kvkkAccepted} onChange={setKvkkAccepted} text={formIntro?.kvkkText} className="pt-1" />
+
+                  {error && (
+                    <p role="alert" className="text-sm font-semibold text-red-700 bg-red-50 border border-red-200 rounded-md px-3 py-2">
+                      {error}
+                    </p>
+                  )}
 
                   <button
                     type="submit"

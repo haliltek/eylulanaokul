@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
+import { headers } from 'next/headers';
 import { getSeoGlobal, siteBaseUrl } from '@/lib/seoMeta';
+import { GoogleTags, GtmNoScript, MetaPixel, MetaPixelNoScript } from '@/components/common/GoogleTags';
 import './globals.css';
 
 // Yazı tipleri derleme sırasında indirilmez (sunucu derlemesi Google Fonts'a bağlı kalmasın);
@@ -21,17 +23,23 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Reklam/ölçüm etiketleri yalnız ziyaretçi sayfalarında (yönetim paneli ve giriş sayfası hariç)
+  const pathname = (await headers()).get('x-pathname') || '';
+  const isAdmin = pathname.startsWith('/admin');
+  const g = isAdmin ? null : await getSeoGlobal();
   return (
     <html
       lang="tr"
       className="scroll-smooth"
     >
       <head>
+        {g && <GoogleTags ids={g.googleTagIds} />}
+        {g && <MetaPixel ids={g.metaPixelIds} />}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
@@ -44,6 +52,8 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased bg-[#FEFAF2] text-slate-800 font-sans selection:bg-[#E5880B] selection:text-white">
+        {g && <GtmNoScript ids={g.googleTagIds} />}
+        {g && <MetaPixelNoScript ids={g.metaPixelIds} />}
         {children}
       </body>
     </html>

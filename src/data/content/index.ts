@@ -18,6 +18,7 @@ import { scheduleContent } from './schedule';
 import { mealsContent } from './meals';
 import { blogPageContent } from './blogPage';
 import { portalContent } from './portal';
+import { kvkkContent, privacyContent, cookiesContent, thanksContent } from './legal';
 import { PAGE_SEO, seoGlobalContent } from './seo';
 export type { PageSeo } from './seo';
 
@@ -38,6 +39,10 @@ export const SITE_CONTENT = {
   meals: { ...mealsContent, seo: PAGE_SEO.meals },
   blogPage: { ...blogPageContent, seo: PAGE_SEO.blogPage },
   portal: { ...portalContent, seo: PAGE_SEO.portal },
+  thanks: { ...thanksContent, seo: PAGE_SEO.thanks },
+  kvkk: { ...kvkkContent, seo: PAGE_SEO.kvkk },
+  privacy: { ...privacyContent, seo: PAGE_SEO.privacy },
+  cookies: { ...cookiesContent, seo: PAGE_SEO.cookies },
   seoGlobal: seoGlobalContent,
 };
 
@@ -63,6 +68,10 @@ export const PAGE_META: { key: PageKey; title: string; path: string }[] = [
   { key: 'meals', title: 'Aylık Yemek Listesi', path: '/icerikler/aylik-yemek-listesi' },
   { key: 'blogPage', title: 'Blog Sayfası Yazıları', path: '/blog' },
   { key: 'portal', title: 'Veli Portalı', path: '/veli-portali' },
+  { key: 'thanks', title: 'Teşekkürler (Form Sonrası)', path: '/tesekkurler' },
+  { key: 'kvkk', title: 'KVKK Aydınlatma Metni', path: '/kvkk-aydinlatma-metni' },
+  { key: 'privacy', title: 'Gizlilik Politikası', path: '/gizlilik-politikasi' },
+  { key: 'cookies', title: 'Çerez Politikası', path: '/cerez-politikasi' },
 ];
 
 export const isPageKey = (k: string): k is PageKey => Object.prototype.hasOwnProperty.call(SITE_CONTENT, k);

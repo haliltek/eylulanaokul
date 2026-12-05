@@ -8,8 +8,15 @@ const PROTECTED_READ_API = ['/api/crm'];
 // Tüm yöntemleri yönetici girişi gerektiren API'ler (SEO ayarları, API anahtarları)
 const PROTECTED_ALL_API = ['/api/seo'];
 
+/** Sayfa yolunu kök şablona iletir (etiketler yönetim panelinde yüklenmesin diye). */
+function pass(req: NextRequest) {
+  const headers = new Headers(req.headers);
+  headers.set('x-pathname', req.nextUrl.pathname);
+  return NextResponse.next({ request: { headers } });
+}
+
 export async function middleware(req: NextRequest) {
-  if (!authEnabled()) return NextResponse.next();
+  if (!authEnabled()) return pass(req);
 
   const { pathname } = req.nextUrl;
   const method = req.method;
@@ -21,10 +28,10 @@ export async function middleware(req: NextRequest) {
 
   const isAllProtected = PROTECTED_ALL_API.some((p) => pathname.startsWith(p));
 
-  if (!isAdminPage && !isWriteApi && !isCrmProtected && !isAllProtected) return NextResponse.next();
+  if (!isAdminPage && !isWriteApi && !isCrmProtected && !isAllProtected) return pass(req);
 
   const ok = await verifySessionToken(req.cookies.get(ADMIN_COOKIE)?.value);
-  if (ok) return NextResponse.next();
+  if (ok) return pass(req);
 
   if (pathname.startsWith('/api/')) {
     return NextResponse.json({ success: false, error: 'Yetkisiz erişim. Lütfen yönetici girişi yapın.' }, { status: 401 });
@@ -36,5 +43,6 @@ export async function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/admin/:path*', '/api/:path*'],
+  // Statik dosyalar hariç tüm istekler
+  matcher: ['/((?!_next/static|_next/image|images/|docs/|uploads/|favicon.ico|icon.png|apple-icon.png|robots.txt|sitemap.xml).*)'],
 };

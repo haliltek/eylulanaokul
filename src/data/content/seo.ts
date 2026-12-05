@@ -24,7 +24,7 @@ export const seoGlobalContent = {
   /** Google arama sonuçlarındaki kurum logosu (kare, en az 112x112 piksel) */
   logoImage: '/images/logo-original.jpg',
   /** Google etiket kimlikleri: Google Ads (AW-…), Analytics (G-…), Tag Manager (GTM-…) */
-  googleTagIds: ['AW-625845988'],
+  googleTagIds: ['GTM-MCWWRR88', 'AW-625845988'],
   /** Meta (Facebook/Instagram) Pixel kimlikleri */
   metaPixelIds: ['446213893986683'],
   googleVerification: '',
@@ -103,6 +103,22 @@ export const PAGE_SEO = {
     'Eğitim & Ebeveynlik Blogu | Eylül Çocuk Akademisi',
     'Okul öncesi eğitim, BEM yaklaşımı, erken yaşta İngilizce, beslenme ve çocuk gelişimi üzerine Eylül Çocuk Akademisi\'nden ailelere rehber yazılar.',
     ['okul öncesi eğitim blog', 'çocuk gelişimi', 'ebeveynlik rehberi'],
+  ),
+  thanks: { ...seo('Teşekkürler | Eylül Çocuk Akademisi', 'Talebiniz bize ulaştı.', []), noindex: true },
+  kvkk: seo(
+    'KVKK Aydınlatma Metni | Eylül Çocuk Akademisi',
+    'Eylül Çocuk Akademisi web sitesi formları ve ziyaretleri kapsamında işlenen kişisel veriler, işleme amaçları, hukuki sebepler ve KVKK kapsamındaki haklarınız.',
+    [],
+  ),
+  privacy: seo(
+    'Gizlilik Politikası | Eylül Çocuk Akademisi',
+    'Eylül Çocuk Akademisi web sitesinde hangi bilgilerin toplandığı, nasıl kullanıldığı, korunduğu ve üçüncü taraf ölçüm hizmetleri hakkında bilgilendirme.',
+    [],
+  ),
+  cookies: seo(
+    'Çerez Politikası | Eylül Çocuk Akademisi',
+    'Eylül Çocuk Akademisi web sitesinde kullanılan zorunlu, analitik ve reklam çerezleri ile benzeri teknolojiler ve bunları nasıl yönetebileceğiniz hakkında bilgi.',
+    [],
   ),
   portal: { ...seo('Veli Portalı | Eylül Çocuk Akademisi', 'Eylül Çocuk Akademisi veli portalı çalışma aşamasındadır. Portal kullanıma açıldığında velilerimize ayrıca bilgilendirme yapılacaktır.', []), noindex: true },
 };

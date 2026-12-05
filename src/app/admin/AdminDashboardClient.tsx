@@ -6,7 +6,7 @@ import { BlogSeoBox } from './components/BlogSeoBox';
 import { blogSeoChecks, createEmptySeoData } from '@/lib/seo';
 import { DashboardAnalytics, SeoCenter } from './components/SeoPanels';
 import Link from 'next/link';
-import { CmsStore, BlogPostItem } from '@/types/cms';
+import { CmsStore, BlogPostItem, CrmLead } from '@/types/cms';
 import { MediaField, ImageField } from './components/ImageField';
 import { ContentEditor } from './components/ContentEditor';
 import { SITE_CONTENT, PAGE_META, type SiteContent, type PageKey } from '@/data/content';
@@ -856,6 +856,7 @@ export const AdminDashboardClient: React.FC<AdminDashboardClientProps> = ({ init
                   <th className="py-3 px-4">Telefon</th>
                   <th className="py-3 px-4">Çocuk Bilgisi</th>
                   <th className="py-3 px-4">Talep / Not</th>
+                  <th className="py-3 px-4">Form / Kampanya Kaynağı</th>
                   <th className="py-3 px-4">Tarih</th>
                 </tr>
               </thead>
@@ -864,9 +865,12 @@ export const AdminDashboardClient: React.FC<AdminDashboardClientProps> = ({ init
                   <tr key={lead.id} className="hover:bg-slate-50 transition">
                     <td className="py-3 px-4 font-semibold text-slate-900">{lead.parentName}</td>
                     <td className="py-3 px-4 font-mono text-slate-700">{lead.phone}</td>
-                    <td className="py-3 px-4 text-slate-600">{lead.childName} ({lead.childAge} Yaş)</td>
-                    <td className="py-3 px-4 text-slate-600 max-w-xs truncate">{lead.notes}</td>
-                    <td className="py-3 px-4 text-slate-400">{new Date(lead.createdAt).toLocaleDateString('tr-TR')}</td>
+                    <td className="py-3 px-4 text-slate-600">{lead.childName ? `${lead.childName}${lead.childAge ? ` (${lead.childAge} Yaş)` : ''}` : '—'}</td>
+                    <td className="py-3 px-4 text-slate-600 max-w-xs whitespace-pre-line">{lead.notes}</td>
+                    <td className="py-3 px-4 text-slate-600 min-w-[200px]">
+                      <LeadSource lead={lead} />
+                    </td>
+                    <td className="py-3 px-4 text-slate-400 whitespace-nowrap">{new Date(lead.createdAt).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short' })}</td>
                   </tr>
                 ))}
               </tbody>
@@ -970,3 +974,30 @@ export const AdminDashboardClient: React.FC<AdminDashboardClientProps> = ({ init
     </div>
   );
 };
+
+/** Başvurunun geldiği form ve reklam/kampanya kaynağı. */
+function LeadSource({ lead }: { lead: CrmLead }) {
+  const a = lead.attribution || {};
+  const FORM: Record<string, string> = { sizi_arayalim: 'Sizi Arayalım', iletisim_formu: 'İletişim Formu' };
+  const ad = a.gclid ? 'Google Ads' : a.fbclid ? 'Meta (Facebook/Instagram)' : '';
+  const rows: [string, string | undefined][] = [
+    ['Kaynak', a.utm_source],
+    ['Ortam', a.utm_medium],
+    ['Kampanya', a.utm_campaign],
+    ['İçerik', a.utm_content],
+    ['Anahtar kelime', a.utm_term],
+    ['Giriş sayfası', a.landingPage],
+    ['Geldiği site', a.referrer],
+  ];
+  return (
+    <div className="space-y-0.5 text-[11px]">
+      <div className="font-semibold text-slate-800">{FORM[lead.formName || lead.source] || lead.formName || lead.source}</div>
+      {ad && <div><span className="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">{ad} reklamı</span></div>}
+      {rows.filter(([, v]) => v).map(([k, v]) => (
+        <div key={k}><span className="text-slate-400">{k}:</span> {v}</div>
+      ))}
+      {!ad && !rows.some(([, v]) => v) && <div className="text-slate-400">Doğrudan / bilinmiyor</div>}
+      {lead.eventId && <div className="font-mono text-[10px] text-slate-400" title="dataLayer generate_lead event_id">ID: {lead.eventId}</div>}
+    </div>
+  );
+}

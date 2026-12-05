@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
+import { captureAttribution, dlPush } from '@/lib/leadClient';
 
 /**
  * Gerçek ziyaretçi ölçümü: sayfa görüntüleme, sayfada kalma süresi, trafik kaynağı ve önemli tıklamalar.
@@ -42,6 +43,11 @@ export const AnalyticsTracker: React.FC = () => {
     if (seconds >= 1) send({ type: 'leave', path: c.path, seconds }, true);
     current.current = null;
   };
+
+  // Kampanya kaynağını (UTM / gclid / fbclid) sakla
+  useEffect(() => {
+    if (pathname && !pathname.startsWith('/admin')) captureAttribution();
+  }, [pathname]);
 
   // Sayfa görüntüleme
   useEffect(() => {
@@ -119,13 +125,28 @@ export const AnalyticsTracker: React.FC = () => {
       const href = a?.getAttribute('href') || '';
       const click = (label: string, category: string, targetPath = href) => send({ type: 'click', label, category, targetPath });
 
-      if (href.startsWith('tel:')) return click(`Telefon: ${href.slice(4)}`, 'Telefon');
-      if (/wa\.me|whatsapp\.com/.test(href)) return click('WhatsApp ile yazma', 'WhatsApp');
+      // Bağlantının sayfadaki yeri (Tag Manager için): header, footer, floating (sabit butonlar) veya content
+      const where = () => {
+        const tagged = a?.closest('[data-location]')?.getAttribute('data-location');
+        if (tagged) return tagged;
+        if (a?.closest('header')) return 'header';
+        if (a?.closest('footer')) return 'footer';
+        return 'content';
+      };
+      // dataLayer olayları senkron eklenir; bağlantının açılması engellenmez
+      if (href.startsWith('tel:')) {
+        dlPush({ event: 'phone_click', link_location: where() });
+        return click(`Telefon: ${href.slice(4)}`, 'Telefon');
+      }
+      if (/wa\.me|whatsapp\.com/.test(href)) {
+        dlPush({ event: 'whatsapp_click', link_location: where() });
+        return click('WhatsApp ile yazma', 'WhatsApp');
+      }
       if (href.startsWith('mailto:')) return click(`E-posta: ${href.slice(7)}`, 'E-posta');
       if (/maps\.google|google\.[a-z.]+\/maps|goo\.gl\/maps|maps\.app/.test(href)) return click('Harita / Yol Tarifi', 'Harita');
 
       const submit = target.closest('button[type="submit"]') as HTMLButtonElement | null;
-      if (submit) return click(`Form: ${(submit.innerText || 'Gönder').trim().slice(0, 40)}`, 'Form', pathname || '');
+      if (submit) return click(`Form butonu: ${(submit.innerText || 'Gönder').trim().slice(0, 40)}`, 'Etkileşim', pathname || '');
 
       const tracked = target.closest('[data-track]') as HTMLElement | null;
       if (tracked) return click(tracked.getAttribute('data-track') || 'Özel Aksiyon', 'Etkileşim', pathname || '');

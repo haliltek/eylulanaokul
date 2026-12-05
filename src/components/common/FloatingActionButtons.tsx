@@ -19,7 +19,7 @@ export const FloatingActionButtons: React.FC<FloatingActionButtonsProps> = ({
   const cleanWhatsapp = whatsappNumber.replace(/[^0-9]/g, '');
 
   return (
-    <div className="fixed bottom-6 right-6 z-40 flex flex-col items-end gap-3 pointer-events-auto">
+    <div data-location="floating" className="fixed bottom-6 right-6 z-40 flex flex-col items-end gap-3 pointer-events-auto">
       {/* Quick Appointment Floating Pill */}
       <Link
         href={T.appointmentLink || '/kayit-ve-basvuru'}

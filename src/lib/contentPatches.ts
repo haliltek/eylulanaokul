@@ -146,6 +146,19 @@ export const CONTENT_PATCHES: Patch[] = [
       return true;
     },
   },
+  {
+    // Tag Manager eklendi; KVKK onay metni aydınlatma ile rızayı karıştırmayacak şekilde sadeleştirildi
+    id: '2026-12-gtm-kvkk',
+    replacements: [
+      ['Kişisel verilerimin KVKK aydınlatma metni kapsamında okul tanıtımı ve iletişim amacıyla işlenmesini kabul ediyorum.', 'Talebim için benimle iletişime geçilmesini kabul ediyorum.'],
+    ],
+    run: (store) => {
+      const g = (store.pages as Record<string, any> | undefined)?.seoGlobal;
+      if (!g || !Array.isArray(g.googleTagIds)) return false;
+      if (!g.googleTagIds.some((x: string) => String(x).toUpperCase() === 'GTM-MCWWRR88')) g.googleTagIds.unshift('GTM-MCWWRR88');
+      return true;
+    },
+  },
 ];
 
 /** Bir değerin içindeki tüm metinlerde değişiklikleri uygular; değişiklik olduysa true döner. */

@@ -1,6 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { submitLead } from '@/lib/leadClient';
+import { KvkkConsent, LeadHiddenFields, useFormError } from '@/components/common/LeadFormExtras';
 import Link from 'next/link';
 import { EnrollmentPageData } from '@/types/cms';
 import { list, hasLink } from '@/lib/content';
@@ -16,38 +19,26 @@ export const EnrollmentView: React.FC<EnrollmentViewProps> = ({ data }) => {
 
   const [parentName, setParentName] = useState('');
   const [parentPhone, setParentPhone] = useState('');
+  const [kvkkAccepted, setKvkkAccepted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [success, setSuccess] = useState(false);
+  const [error, setError] = useFormError();
+  const router = useRouter();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!parentName || !parentPhone) return;
-
+    if (!parentName || !parentPhone || !kvkkAccepted) return;
     setSubmitting(true);
-    try {
-      const res = await fetch('/api/crm', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          parentName,
-          phone: parentPhone,
-          source: 'enrollment_quick_call',
-          notes: 'Kayıt ve Başvuru sayfasından Sizi Arayalım talebi bırakıldı.',
-        }),
-      });
-      const json = await res.json();
-      if (json.success) {
-        setSuccess(true);
-        setParentName('');
-        setParentPhone('');
-      } else {
-        alert(`Hata: ${json.error || 'İşlem tamamlanamadı'}`);
-      }
-    } catch (err: any) {
-      alert(`Bağlantı hatası: ${err.message}`);
-    } finally {
-      setSubmitting(false);
-    }
+    setError('');
+    const res = await submitLead('sizi_arayalim', {
+      parentName,
+      phone: parentPhone,
+      kvkk: kvkkAccepted,
+      notes: 'Kayıt ve Başvuru sayfasından “Sizi Arayalım” talebi bırakıldı.',
+      website: ((e.currentTarget as HTMLFormElement).elements.namedItem('website') as HTMLInputElement | null)?.value || '',
+    });
+    setSubmitting(false);
+    if (res.ok) router.push('/tesekkurler?form=sizi_arayalim');
+    else setError(res.error || 'Gönderim tamamlanamadı.');
   };
 
   const stepsToRender = list(steps);
@@ -183,7 +174,8 @@ export const EnrollmentView: React.FC<EnrollmentViewProps> = ({ data }) => {
               </p>
             </div>
 
-            <form onSubmit={handleSubmit} className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+            <form method="post" action="/api/crm" onSubmit={handleSubmit} className="relative grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+              <LeadHiddenFields formName="sizi_arayalim" />
               <div className="sm:col-span-4">
                 <label className="sr-only" htmlFor="parentName">
                   Adınız
@@ -192,8 +184,11 @@ export const EnrollmentView: React.FC<EnrollmentViewProps> = ({ data }) => {
                   className="w-full px-5 py-3.5 rounded-full bg-surface-container-lowest text-on-surface placeholder:text-outline font-body-md text-body-md shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-container"
                   id="parentName"
                   name="parentName"
+                  autoComplete="name"
                   placeholder={quickCall?.namePlaceholder}
                   required
+                  minLength={2}
+                  maxLength={80}
                   type="text"
                   value={parentName}
                   onChange={(e) => setParentName(e.target.value)}
@@ -206,9 +201,13 @@ export const EnrollmentView: React.FC<EnrollmentViewProps> = ({ data }) => {
                 <input
                   className="w-full px-5 py-3.5 rounded-full bg-surface-container-lowest text-on-surface placeholder:text-outline font-body-md text-body-md shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-container"
                   id="parentPhone"
-                  name="parentPhone"
+                  name="phone"
+                  autoComplete="tel"
+                  inputMode="tel"
                   placeholder={quickCall?.phonePlaceholder}
                   required
+                  minLength={10}
+                  maxLength={20}
                   type="tel"
                   value={parentPhone}
                   onChange={(e) => setParentPhone(e.target.value)}
@@ -224,12 +223,19 @@ export const EnrollmentView: React.FC<EnrollmentViewProps> = ({ data }) => {
                   <span className="material-symbols-outlined text-lg">send</span>
                 </button>
               </div>
+              <KvkkConsent
+                id="kvkk-sizi-arayalim"
+                checked={kvkkAccepted}
+                onChange={setKvkkAccepted}
+                text={(quickCall as { kvkkText?: string } | undefined)?.kvkkText}
+                className="sm:col-span-12"
+              />
             </form>
 
-            {success && (
-              <div className="mt-4 p-4 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-md text-label-md text-center font-bold animate-in fade-in">
-                {quickCall?.successText}
-              </div>
+            {error && (
+              <p role="alert" className="mt-4 text-sm font-semibold text-red-700 bg-red-50 border border-red-200 rounded-lg px-4 py-2">
+                {error}
+              </p>
             )}
           </div>
         </section>

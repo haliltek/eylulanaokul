@@ -50,7 +50,7 @@ export const contactContent = {
     emailPlaceholder: 'ornek@email.com',
     messageLabel: 'Mesajınız',
     messagePlaceholder: 'Çocuğunuzun yaşı, kayıt dönemi veya merak ettiğiniz konular...',
-    kvkkText: 'Kişisel verilerimin KVKK aydınlatma metni kapsamında okul tanıtımı ve iletişim amacıyla işlenmesini kabul ediyorum.',
+    kvkkText: 'Talebim için benimle iletişime geçilmesini kabul ediyorum.',
     buttonText: 'Mesajımı İlet',
     successTitle: 'Mesajınız Alındı!',
     successText: 'Bizimle iletişime geçtiğiniz için teşekkür ederiz. Koordinatörümüz en kısa sürede sizinle iletişime geçecektir.',

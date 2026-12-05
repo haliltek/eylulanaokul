@@ -299,6 +299,19 @@ export type LeadStatus =
   | 'kesin_kayit'
   | 'kaybedildi';
 
+export interface LeadAttribution {
+  utm_source?: string;
+  utm_medium?: string;
+  utm_campaign?: string;
+  utm_content?: string;
+  utm_term?: string;
+  gclid?: string;
+  fbclid?: string;
+  /** Ziyaretçinin siteye ilk girdiği sayfa ve geldiği site */
+  landingPage?: string;
+  referrer?: string;
+}
+
 export interface CrmLead {
   id: string;
   parentName: string;
@@ -308,8 +321,16 @@ export interface CrmLead {
   childAge: number;
   childBirthDate?: string;
   desiredClass?: string;
-  source: 'web_form' | 'telefon' | 'whatsapp' | 'instagram' | 'google_ads' | 'tavsiye';
+  source: string;
   status: LeadStatus;
+  /** Gönderildiği form (ör. sizi_arayalim, iletisim_formu) */
+  formName?: string;
+  /** Tarayıcıdaki dönüşüm olayıyla (dataLayer generate_lead) aynı benzersiz kimlik */
+  eventId?: string;
+  /** KVKK aydınlatma metninin onaylandığı zaman */
+  kvkkConsentAt?: string;
+  /** Reklam / kampanya kaynağı */
+  attribution?: LeadAttribution;
   notes: string;
   scheduledVisitDate?: string;
   createdAt: string;
