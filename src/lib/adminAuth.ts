@@ -2,6 +2,7 @@
  * Yönetim paneli oturum doğrulaması (Edge + Node uyumlu, Web Crypto).
  * ADMIN_PASSWORD tanımlı değilse koruma kapalıdır (geriye dönük uyumluluk).
  * Kullanıcı adı ADMIN_USERNAME ile belirlenir (varsayılan: eyluladmin).
+ * Ek kullanıcılar: ADMIN_USERS="eposta:şifre;eposta2:şifre2" (sunucudaki .env dosyasında; git'e yazılmaz).
  */
 export const ADMIN_COOKIE = 'admin_session';
 const MAX_AGE_MS = 1000 * 60 * 60 * 12; // 12 saat
@@ -46,9 +47,26 @@ function safeEqual(a: string, b: string): boolean {
   return diff === 0;
 }
 
+/** Tanımlı tüm kullanıcılar: ana yönetici + ADMIN_USERS listesi. */
+function users(): { user: string; pass: string }[] {
+  const list = [{ user: process.env.ADMIN_USERNAME || 'eyluladmin', pass: process.env.ADMIN_PASSWORD || '' }];
+  for (const entry of (process.env.ADMIN_USERS || '').split(/[;\n]/)) {
+    const i = entry.indexOf(':');
+    if (i <= 0) continue;
+    const user = entry.slice(0, i).trim();
+    const pass = entry.slice(i + 1).trim();
+    if (user && pass) list.push({ user, pass });
+  }
+  return list;
+}
+
 export function credentialsMatch(username: string, password: string): boolean {
-  const user = process.env.ADMIN_USERNAME || 'eyluladmin';
-  const userOk = safeEqual(user.toLocaleLowerCase('tr'), username.trim().toLocaleLowerCase('tr'));
-  const passOk = safeEqual(process.env.ADMIN_PASSWORD || '', password);
-  return userOk && passOk;
+  const name = username.trim().toLocaleLowerCase('tr');
+  let ok = false;
+  for (const u of users()) {
+    const userOk = safeEqual(u.user.toLocaleLowerCase('tr'), name);
+    const passOk = safeEqual(u.pass, password);
+    ok = (userOk && passOk) || ok;
+  }
+  return ok;
 }

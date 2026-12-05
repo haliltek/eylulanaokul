@@ -53,7 +53,7 @@ export default function AdminLoginPage() {
             <p className="text-xs text-slate-500 mt-1">Devam etmek için kullanıcı adı ve şifrenizi girin.</p>
           </div>
           <div>
-            <label htmlFor="admin-username" className="text-xs font-semibold text-slate-600">Kullanıcı Adı</label>
+            <label htmlFor="admin-username" className="text-xs font-semibold text-slate-600">Kullanıcı Adı veya E-posta</label>
             <input
               id="admin-username"
               type="text"

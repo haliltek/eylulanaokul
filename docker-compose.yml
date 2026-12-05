@@ -21,6 +21,7 @@ services:
       - NEXT_TELEMETRY_DISABLED=1
       - ADMIN_USERNAME=${ADMIN_USERNAME:-eyluladmin}
       - ADMIN_PASSWORD=${ADMIN_PASSWORD:-}
+      - ADMIN_USERS=${ADMIN_USERS:-}
       - ADMIN_SECRET=${ADMIN_SECRET:-}
     volumes:
       # Kalıcı medya ve kullanıcı yüklemeleri (veli kayıtları, etkinlik fotoğrafları)
