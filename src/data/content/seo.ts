@@ -24,9 +24,9 @@ export const seoGlobalContent = {
   /** Google arama sonuçlarındaki kurum logosu (kare, en az 112x112 piksel) */
   logoImage: '/images/logo-original.jpg',
   /** Google etiket kimlikleri: Google Ads (AW-…), Analytics (G-…), Tag Manager (GTM-…) */
-  googleTagIds: ['GTM-MCWWRR88', 'AW-625845988'],
+  googleTagIds: ['GTM-MCWWRR88'],
   /** Meta (Facebook/Instagram) Pixel kimlikleri */
-  metaPixelIds: ['446213893986683'],
+  metaPixelIds: [],
   googleVerification: '',
   bingVerification: '',
   yandexVerification: '',

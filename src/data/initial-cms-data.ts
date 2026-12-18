@@ -18,7 +18,7 @@ export const initialCmsData: CmsStore = {
     "workingHoursWeekday": "Hafta içi 08.00-17.00",
     "workingHoursSaturday": "Kapalı",
     "googleMapsUrl": "https://maps.google.com/?q=Ozel+Eylul+Anaokulu+Kars",
-    "instagramUrl": "https://instagram.com/eylulcocukakademisi",
+    "instagramUrl": "https://www.instagram.com/eylulanaokul/",
     "facebookUrl": "https://facebook.com/eylulcocukakademisi",
     "youtubeUrl": "https://youtube.com/@eylulcocukakademisi",
     "linkedinUrl": "https://linkedin.com/company/eylulcocukakademisi",

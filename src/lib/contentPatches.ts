@@ -159,6 +159,32 @@ export const CONTENT_PATCHES: Patch[] = [
       return true;
     },
   },
+  {
+    // Reklam/ölçüm etiketleri artık yalnızca Tag Manager üzerinden yönetilir: sitedeki doğrudan Google Ads ve Meta Pixel kodları kaldırıldı
+    // Instagram bağlantısı yeni hesaba güncellendi
+    id: '2026-12-etiketler-gtm-instagram',
+    replacements: [],
+    run: (store) => {
+      let changed = false;
+      const g = (store.pages as Record<string, any> | undefined)?.seoGlobal;
+      if (g) {
+        if (Array.isArray(g.googleTagIds)) {
+          const next = g.googleTagIds.filter((x: string) => String(x).toUpperCase() !== 'AW-625845988');
+          if (next.length !== g.googleTagIds.length) { g.googleTagIds = next; changed = true; }
+        }
+        if (Array.isArray(g.metaPixelIds)) {
+          const next = g.metaPixelIds.filter((x: string) => String(x).trim() !== '446213893986683');
+          if (next.length !== g.metaPixelIds.length) { g.metaPixelIds = next; changed = true; }
+        }
+      }
+      const ss = store.siteSettings as unknown as Record<string, any> | undefined;
+      if (ss && (!ss.instagramUrl || /eylulcocukakademisi/i.test(String(ss.instagramUrl)))) {
+        ss.instagramUrl = 'https://www.instagram.com/eylulanaokul/';
+        changed = true;
+      }
+      return changed;
+    },
+  },
 ];
 
 /** Bir değerin içindeki tüm metinlerde değişiklikleri uygular; değişiklik olduysa true döner. */
