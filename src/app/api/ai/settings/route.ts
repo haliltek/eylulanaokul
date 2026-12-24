@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { requireAdmin } from '@/lib/requireAdmin';
 import { getUsage, publicSettings, saveSettings } from '@/lib/ai/store';
 import { callClaude } from '@/lib/ai/claude';
+import { testGithub } from '@/lib/ai/devops';
 import { getBilling, listModels } from '@/lib/ai/anthropicInfo';
 
 export const dynamic = 'force-dynamic';
@@ -24,6 +25,9 @@ export async function POST(request: Request) {
     if (b.action === 'models') {
       const m = await listModels(true);
       return NextResponse.json({ success: true, data: { models: m.models, modelsLive: m.live, modelsError: m.error } });
+    }
+    if (b.action === 'github_test') {
+      return NextResponse.json({ success: true, data: { message: await testGithub() } });
     }
     if (b.action === 'billing') {
       return NextResponse.json({ success: true, data: await getBilling() });

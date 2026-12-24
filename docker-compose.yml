@@ -23,6 +23,11 @@ services:
       - ADMIN_PASSWORD=${ADMIN_PASSWORD:-}
       - ADMIN_USERS=${ADMIN_USERS:-}
       - ADMIN_SECRET=${ADMIN_SECRET:-}
+      # Yayin aracisi (sunucuda calisir, bkz. bin/install-deploy-agent.sh)
+      - DEPLOY_AGENT_URL=${DEPLOY_AGENT_URL:-http://host.docker.internal:8790}
+      - DEPLOY_AGENT_TOKEN=${DEPLOY_AGENT_TOKEN:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     volumes:
       # Kalıcı medya ve kullanıcı yüklemeleri (veli kayıtları, etkinlik fotoğrafları)
       - ./uploads:/app/public/uploads

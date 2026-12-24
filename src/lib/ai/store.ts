@@ -43,6 +43,10 @@ export interface AiSettings {
   /** Kullanıcının Console'a yüklediği toplam kredi (USD) ve bu kredinin yüklendiği tarih (kalan hesabı için) */
   creditUsd?: number;
   creditSince?: string;
+  /** Kod geliştirme: GitHub deposu (sahip/ad), ana dal ve erişim anahtarı (şifreli) */
+  githubRepo?: string;
+  githubBranch?: string;
+  githubTokenEnc?: string;
   model: string;
   maxTokens: number;
   /** Bir istekte AI'nın art arda kullanabileceği en fazla araç adımı */
@@ -106,6 +110,10 @@ export function getApiKey(): string {
   return decryptSecret(getSettings().apiKeyEnc) || process.env.ANTHROPIC_API_KEY || '';
 }
 
+export function getGithubToken(): string {
+  return decryptSecret(getSettings().githubTokenEnc) || process.env.GITHUB_TOKEN || '';
+}
+
 export function getAdminKey(): string {
   return decryptSecret(getSettings().adminKeyEnc) || process.env.ANTHROPIC_ADMIN_KEY || '';
 }
@@ -121,12 +129,13 @@ export function keyStatus(): 'ok' | 'none' | 'undecryptable' {
 export function publicSettings() {
   const s = getSettings();
   const key = getApiKey();
-  const { apiKeyEnc: _e, adminKeyEnc: _a, ...rest } = s;
+  const { apiKeyEnc: _e, adminKeyEnc: _a, githubTokenEnc: _g, ...rest } = s;
+  const gt = getGithubToken();
   const ak = getAdminKey();
-  return { ...rest, keyStatus: keyStatus(), hasAdminKey: !!ak, adminKeyHint: ak ? `${ak.slice(0, 11)}…${ak.slice(-4)}` : '', hasKey: !!key, keyHint: key ? `${key.slice(0, 7)}…${key.slice(-4)}` : '', keyFromEnv: !s.apiKeyEnc && !!process.env.ANTHROPIC_API_KEY };
+  return { ...rest, keyStatus: keyStatus(), hasGithubToken: !!gt, githubTokenHint: gt ? `${gt.slice(0, 6)}…${gt.slice(-4)}` : '', hasAdminKey: !!ak, adminKeyHint: ak ? `${ak.slice(0, 11)}…${ak.slice(-4)}` : '', hasKey: !!key, keyHint: key ? `${key.slice(0, 7)}…${key.slice(-4)}` : '', keyFromEnv: !s.apiKeyEnc && !!process.env.ANTHROPIC_API_KEY };
 }
 
-export function saveSettings(input: Partial<AiSettings> & { apiKey?: string; clearKey?: boolean; adminKey?: string; clearAdminKey?: boolean }): void {
+export function saveSettings(input: Partial<AiSettings> & { apiKey?: string; clearKey?: boolean; adminKey?: string; clearAdminKey?: boolean; githubToken?: string; clearGithubToken?: boolean }): void {
   const cur = getSettings();
   const next: AiSettings = { ...cur };
   if (typeof input.enabled === 'boolean') next.enabled = input.enabled;
@@ -140,6 +149,22 @@ export function saveSettings(input: Partial<AiSettings> & { apiKey?: string; cle
   if (typeof input.sharePersonalData === 'boolean') next.sharePersonalData = input.sharePersonalData;
   if (input.creditUsd !== undefined && input.creditUsd !== null) next.creditUsd = Number.isFinite(Number(input.creditUsd)) ? Math.max(0, Number(input.creditUsd)) : undefined;
   if (typeof input.creditSince === 'string') next.creditSince = /^\d{4}-\d{2}-\d{2}$/.test(input.creditSince) ? input.creditSince : undefined;
+  if (typeof input.githubRepo === 'string') {
+    const r = input.githubRepo.trim().replace(/^https?:\/\/github\.com\//i, '').replace(/\.git$/i, '').replace(/\/+$/, '');
+    if (r && !/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(r)) throw new Error('GitHub deposu “sahip/depo” biçiminde olmalı (örn. haliltek/eylulanaokul).');
+    next.githubRepo = r || undefined;
+  }
+  if (typeof input.githubBranch === 'string') {
+    const b = input.githubBranch.trim();
+    if (b && !/^[A-Za-z0-9._\/-]{1,80}$/.test(b)) throw new Error('Ana dal adı geçersiz.');
+    next.githubBranch = b || undefined;
+  }
+  if (input.clearGithubToken) next.githubTokenEnc = undefined;
+  if (input.githubToken && input.githubToken.trim()) {
+    const k = input.githubToken.trim();
+    if (!/^(ghp_|github_pat_|gho_|ghs_)[A-Za-z0-9_]{20,}$/.test(k)) throw new Error('GitHub anahtarı geçersiz biçimde (github_pat_… ya da ghp_… ile başlamalı).');
+    next.githubTokenEnc = encryptSecret(k);
+  }
   if (input.clearAdminKey) next.adminKeyEnc = undefined;
   if (input.adminKey && input.adminKey.trim()) {
     const k = input.adminKey.trim();

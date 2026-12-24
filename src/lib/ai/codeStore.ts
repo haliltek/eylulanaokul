@@ -18,8 +18,17 @@ export interface Proposal {
   description: string;
   css?: string;
   js?: string;
-  files?: { path: string; content: string; note?: string }[];
-  status: 'pending' | 'applied' | 'rejected' | 'reverted' | 'exported';
+  files?: { path: string; content?: string; edits?: { find: string; replace: string }[]; note?: string }[];
+  status: 'pending' | 'applied' | 'rejected' | 'reverted' | 'exported' | 'branch' | 'deploying' | 'deployed' | 'failed' | 'rolledback';
+  /** Kaynak kod önerisi: GitHub dalı, özet ve yayın durumu */
+  branch?: string;
+  branchUrl?: string;
+  summary?: { path: string; kind: 'yeni' | 'değişti'; added: number; removed: number; note?: string }[];
+  pushedAt?: string;
+  deployLog?: string;
+  merged?: boolean;
+  mergeNote?: string;
+  deployedAt?: string;
   createdBy: string;
   createdAt: string;
   decidedBy?: string;
@@ -55,7 +64,13 @@ export function createProposal(p: Pick<Proposal, 'kind' | 'title' | 'description
   if (!p.title?.trim()) throw new Error('Öneri başlığı zorunludur.');
   if ((p.css || '').length > MAX || (p.js || '').length > MAX) throw new Error('Kod çok büyük (en fazla 120 KB).');
   if (p.kind === 'site_code' && !(p.css || '').trim() && !(p.js || '').trim()) throw new Error('CSS veya JS içeriği boş olamaz.');
-  const files = (p.files || []).slice(0, 20).map((f) => ({ path: String(f.path).replace(/\\/g, '/').slice(0, 200), content: String(f.content).slice(0, MAX), note: f.note?.slice(0, 300) }));
+  const files = (p.files || []).slice(0, 20).map((f) => ({
+    path: String(f.path).replace(/\\/g, '/').slice(0, 200),
+    content: typeof f.content === 'string' ? f.content.slice(0, MAX) : undefined,
+    edits: Array.isArray(f.edits) ? f.edits.slice(0, 40).map((e) => ({ find: String(e.find).slice(0, 20_000), replace: String(e.replace).slice(0, 20_000) })) : undefined,
+    note: f.note?.slice(0, 300),
+  }));
+  if (files.some((f) => typeof f.content !== 'string' && !f.edits?.length)) throw new Error('Her dosya için “content” (tam içerik) ya da “edits” (bul-değiştir) verilmeli.');
   if (p.kind === 'source_patch' && !files.length) throw new Error('En az bir dosya gerekli.');
   if (files.some((f) => f.path.includes('..') || f.path.startsWith('/'))) throw new Error('Geçersiz dosya yolu.');
   const prop: Proposal = {
@@ -67,7 +82,13 @@ export function createProposal(p: Pick<Proposal, 'kind' | 'title' | 'description
   return prop;
 }
 
-function setProposal(id: string, patch: Partial<Proposal>): Proposal {
+export function getProposal(id: string): Proposal {
+  const p = listProposals().find((x) => x.id === id);
+  if (!p) throw new Error('Öneri bulunamadı.');
+  return p;
+}
+
+export function setProposal(id: string, patch: Partial<Proposal>): Proposal {
   const all = listProposals();
   const i = all.findIndex((x) => x.id === id);
   if (i < 0) throw new Error('Öneri bulunamadı.');

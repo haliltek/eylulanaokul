@@ -6,7 +6,7 @@ import { aiApi, inputCls } from './shared';
 interface S {
   enabled: boolean; model: string; maxTokens: number; maxToolSteps: number; monthlyTokenLimit: number; extraInstructions: string;
   allowAutoPublish: boolean; allowCodeProposals: boolean; sharePersonalData: boolean; hasKey: boolean; keyHint: string; keyFromEnv: boolean;
-  keyStatus: 'ok' | 'none' | 'undecryptable'; hasAdminKey: boolean; adminKeyHint: string; creditUsd?: number; creditSince?: string;
+  keyStatus: 'ok' | 'none' | 'undecryptable'; githubRepo?: string; githubBranch?: string; hasGithubToken: boolean; githubTokenHint: string; hasAdminKey: boolean; adminKeyHint: string; creditUsd?: number; creditSince?: string;
 }
 interface Billing { available: boolean; reason?: string; monthUsd?: number; sinceUsd?: number; creditUsd?: number; creditSince?: string; remainingUsd?: number }
 const usd = (n?: number) => (n === undefined ? '—' : `$${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`);
@@ -24,6 +24,7 @@ export const AiSettingsPanel: React.FC<{ canEdit: boolean }> = ({ canEdit }) => 
   const [usage, setUsage] = useState<{ input: number; output: number; calls: number; month: string } | null>(null);
   const [apiKey, setApiKey] = useState('');
   const [adminKey, setAdminKey] = useState('');
+  const [ghToken, setGhToken] = useState('');
   const [live, setLive] = useState<{ live: boolean; error?: string }>({ live: false });
   const [billing, setBilling] = useState<Billing | null>(null);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
@@ -45,7 +46,7 @@ export const AiSettingsPanel: React.FC<{ canEdit: boolean }> = ({ canEdit }) => 
 
   const call = async (body: unknown, ok: (r: any) => string) => {
     setBusy(true); setMsg(null);
-    try { const r = await aiApi('/api/ai/settings', body); setMsg({ ok: true, text: ok(r) }); setApiKey(''); setAdminKey(''); await load(); }
+    try { const r = await aiApi('/api/ai/settings', body); setMsg({ ok: true, text: ok(r) }); setApiKey(''); setAdminKey(''); setGhToken(''); await load(); }
     catch (e: any) { setMsg({ ok: false, text: e.message }); }
     finally { setBusy(false); }
   };
@@ -85,6 +86,21 @@ export const AiSettingsPanel: React.FC<{ canEdit: boolean }> = ({ canEdit }) => 
       </section>
 
       <section className="bg-white rounded-xl border border-slate-200 p-5 space-y-3">
+        <h3 className="font-bold text-slate-900">Kod geliştirme (GitHub) ve yayın</h3>
+        <p className="text-[11px] text-slate-500">Asistan kaynak kod değişikliklerini bu depoda <b>ayrı bir dala</b> yazar; ana dala ve canlı siteye dokunmaz. Değişiklik özetini inceleyip Kod Önerileri sekmesinden <b>Deploy</b>’a siz basarsınız. Sunucunun çektiği depo ile burada yazılan depo aynı olmalıdır.</p>
+        <div className="grid sm:grid-cols-3 gap-3">
+          <label className="text-xs font-semibold text-slate-600 sm:col-span-2">GitHub deposu (sahip/depo)<input type="text" disabled={!canEdit} className={inputCls + ' mt-1'} placeholder="haliltek/eylulanaokul" value={s.githubRepo ?? ''} onChange={(e) => set({ githubRepo: e.target.value })} /></label>
+          <label className="text-xs font-semibold text-slate-600">Ana dal<input type="text" disabled={!canEdit} className={inputCls + ' mt-1'} placeholder="main" value={s.githubBranch ?? ''} onChange={(e) => set({ githubBranch: e.target.value })} /></label>
+        </div>
+        <div className="flex gap-2">
+          <input type="password" autoComplete="off" disabled={!canEdit} className={inputCls} placeholder={s.hasGithubToken ? `Kayıtlı: ${s.githubTokenHint} — değiştirmek için yenisini yapıştırın` : 'GitHub erişim anahtarı (github_pat_…)'} value={ghToken} onChange={(e) => setGhToken(e.target.value)} />
+          {s.hasGithubToken && canEdit && <button disabled={busy} onClick={() => confirm('GitHub anahtarı silinsin mi?') && call({ action: 'save', clearGithubToken: true }, () => 'GitHub anahtarı silindi.')} className="px-3 text-xs font-bold text-red-600 border border-red-200 rounded-lg hover:bg-red-50 shrink-0">Sil</button>}
+        </div>
+        <p className="text-[11px] text-slate-400">GitHub → Settings → Developer settings → Fine-grained tokens: yalnızca bu depo seçilmeli; izinler <b>Contents: Read and write</b> ve Metadata: Read. Anahtar sunucuda şifrelenerek saklanır.</p>
+        {canEdit && s.githubRepo && s.hasGithubToken && <button type="button" disabled={busy} onClick={() => call({ action: 'github_test' }, (r) => r.message)} className="text-[11px] font-bold text-[#0E4984] underline">GitHub bağlantısını test et (önce Kaydet)</button>}
+      </section>
+
+      <section className="bg-white rounded-xl border border-slate-200 p-5 space-y-3">
         <h3 className="font-bold text-slate-900">Harcama ve kalan kredi</h3>
         <p className="text-[11px] text-slate-500">Anthropic, kalan kredi bakiyesini API üzerinden vermez. Harcama, Console’dan alacağınız <b>Admin API anahtarıyla</b> (Settings → Admin keys, <code>sk-ant-admin…</code>) okunur. Kalan krediyi görmek için Console’a yüklediğiniz toplam tutarı ve yükleme tarihini girin; kalan = yüklenen − o tarihten beri harcama.</p>
         <div className="flex gap-2">
@@ -118,7 +134,7 @@ export const AiSettingsPanel: React.FC<{ canEdit: boolean }> = ({ canEdit }) => 
 
       {canEdit && (
         <div className="flex flex-wrap gap-2">
-          <button disabled={busy} onClick={() => call({ action: 'save', ...s, apiKey, adminKey }, () => 'Ayarlar kaydedildi.')} className="px-5 py-2 text-xs font-bold bg-[#0E4984] text-white rounded-lg disabled:opacity-50">Kaydet</button>
+          <button disabled={busy} onClick={() => call({ action: 'save', ...s, apiKey, adminKey, githubToken: ghToken }, () => 'Ayarlar kaydedildi.')} className="px-5 py-2 text-xs font-bold bg-[#0E4984] text-white rounded-lg disabled:opacity-50">Kaydet</button>
           <button disabled={busy || (!s.hasKey && !apiKey)} onClick={() => call({ action: 'test', apiKey }, (r) => `Bağlantı başarılı. Claude yanıtı: “${r.reply}”`)} className="px-5 py-2 text-xs font-bold border border-slate-300 text-slate-700 rounded-lg disabled:opacity-40">Bağlantıyı test et</button>
         </div>
       )}

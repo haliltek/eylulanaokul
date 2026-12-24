@@ -11,6 +11,7 @@ import type { ToolDef } from './claude';
 import { getSettings, type AiSettings } from './store';
 import { ACTIONS, SOURCES, deleteAutomation, describeTrigger, getAutomation, listAutomations, saveAutomation, type Automation } from './autoStore';
 import { createProposal } from './codeStore';
+import { checkPath, githubReady, readRepoFile } from './devops';
 
 export interface ToolCtx {
   mode: 'chat' | 'automation';
@@ -287,14 +288,26 @@ const TOOLS: Tool[] = [
   },
   {
     def: {
+      name: 'read_repo_file',
+      description: 'GitHub deposundaki (ana dal) bir dosyayı ya da klasörü okur. Kaynak kod değişikliği hazırlamadan ÖNCE değiştireceğin dosyaların güncel içeriğini mutlaka bununla oku; Dosya 10.000 karakterlik parçalar hâlinde gelir (nextOffset ile devam et); klasör yolu verirsen içeriğini listeler (örn. "src/components/views").',
+      input_schema: { type: 'object', properties: { path: { type: 'string', description: 'Depo içi yol, örn. src/components/views/HomeView.tsx' }, offset: { type: 'number', description: 'Uzun dosyalarda kaldığın karakter (önceki yanıttaki nextOffset)' } }, required: ['path'] },
+    },
+    allowed: (c) => c.mode === 'chat' && c.settings.allowCodeProposals && chatCan('ai', 'edit')(c) && githubReady(),
+    async run(a) {
+      return await readRepoFile(String(a.path || ''), Number(a.offset) || 0);
+    },
+  },
+  {
+    def: {
       name: 'propose_source_patch',
-      description: 'Sitenin kaynak kodunda (Next.js/React) yapılması gereken değişiklikleri “geliştirici paketi” olarak hazırlar (dosya yolu + yeni tam içerik). Canlı sunucuda otomatik uygulanmaz; geliştiriciye iletilip derlenerek yayınlanır.',
-      input_schema: { type: 'object', properties: { title: { type: 'string' }, description: { type: 'string' }, files: { type: 'array', items: { type: 'object', properties: { path: { type: 'string' }, content: { type: 'string' }, note: { type: 'string' } }, required: ['path', 'content'] } } }, required: ['title', 'description', 'files'] },
+      description: 'Sitenin kaynak kodunda (Next.js/React) yapılacak değişikliği hazırlar: her dosya için yolu ve ya YENİ TAM içeriği (content; küçük dosyalar ve yeni dosyalar için) ya da bul-değiştir listesi (edits: [{find, replace}]; büyük dosyalar için TERCİH ET, her find dosyada TAM BİR kez geçmeli) ver. Önce read_repo_file ile mevcut içeriği oku; bir dosyayı tamamını görmeden content ile asla yeniden yazma. Hemen uygulanmaz: yetkili kullanıcı panelde değişiklik özetini görüp önce GitHub’da ayrı bir dala yazılmasını, sonra Deploy’u onaylar. Güvenlik/dağıtım dosyaları (.env, bin/, Dockerfile, nginx, middleware, giriş/yetki ve AI kodu) değiştirilemez.',
+      input_schema: { type: 'object', properties: { title: { type: 'string' }, description: { type: 'string', description: 'Ne değişiyor, neden, etkilenen sayfalar, riskler (Türkçe, sade)' }, files: { type: 'array', items: { type: 'object', properties: { path: { type: 'string' }, content: { type: 'string' }, edits: { type: 'array', items: { type: 'object', properties: { find: { type: 'string' }, replace: { type: 'string' } }, required: ['find', 'replace'] } }, note: { type: 'string', description: 'Bu dosyada ne değişti (tek cümle)' } }, required: ['path'] } } }, required: ['title', 'description', 'files'] },
     },
     allowed: (c) => c.mode === 'chat' && c.settings.allowCodeProposals && chatCan('ai', 'edit')(c),
     async run(a, c) {
+      for (const f of a.files || []) { const e = checkPath(String(f.path || '')); if (e) throw new Error(e); }
       const p = createProposal({ kind: 'source_patch', title: a.title, description: a.description, files: a.files }, c.who);
-      return { proposalId: p.id, status: 'pending' };
+      return { proposalId: p.id, status: 'pending', note: 'Öneri hazır. Kod Önerileri sekmesinde özeti görülüp GitHub dalına gönderilir ve Deploy ile yayına alınır; hiçbiri kendiliğinden olmaz.' };
     },
   },
 ];
