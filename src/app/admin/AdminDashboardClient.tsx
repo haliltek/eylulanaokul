@@ -14,6 +14,7 @@ import { SITE_CONTENT, PAGE_META, type SiteContent, type PageKey } from '@/data/
 import { can, type PermMap, type ModuleKey } from '@/lib/perms';
 import { UsersRolesPanel } from './components/UsersRolesPanel';
 import { AiPanel } from './components/ai/AiPanel';
+import { StaffPanel } from './components/staff/StaffPanel';
 
 type AdminData = Omit<CmsStore, 'pages'> & { pages: SiteContent };
 
@@ -25,7 +26,7 @@ interface AdminDashboardClientProps {
 export const AdminDashboardClient: React.FC<AdminDashboardClientProps> = ({ initialData, session }) => {
   const [data, setData] = useState<AdminData>(initialData);
   const [dirtyPages, setDirtyPages] = useState<Set<string>>(new Set());
-  const [activeTab, setActiveTab] = useState<'dashboard' | 'seo' | 'blog' | 'cms' | 'media' | 'meals' | 'messages' | 'settings' | 'users' | 'ai'>('dashboard');
+  const [activeTab, setActiveTab] = useState<'dashboard' | 'seo' | 'blog' | 'cms' | 'media' | 'meals' | 'messages' | 'staff' | 'settings' | 'users' | 'ai'>('dashboard');
   const [selectedCmsPage, setSelectedCmsPage] = useState<PageKey>('home');
   const [seoSubTab, setSeoSubTab] = useState<'analytics' | 'audit' | 'serp'>('analytics');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -201,6 +202,7 @@ export const AdminDashboardClient: React.FC<AdminDashboardClientProps> = ({ init
       ],
     },
     { title: 'İletişim', items: [{ key: 'messages', label: 'Gelen Mesajlar', icon: 'mail', badge: data.crmLeads.length }] },
+    { title: 'Okul Yönetimi', items: [{ key: 'staff', label: 'Ders Programı & Personel', icon: 'calendar_month' }] },
     { title: 'Pazarlama', items: [{ key: 'seo', label: 'SEO & Analitik', icon: 'monitoring' }] },
     { title: 'Yapay Zeka', items: [{ key: 'ai', label: 'AI Otomasyon', icon: 'smart_toy' }] },
     {
@@ -892,6 +894,8 @@ export const AdminDashboardClient: React.FC<AdminDashboardClientProps> = ({ init
       {/* 8. SİTE & İLETİŞİM AYARLARI                                               */}
       {/* ========================================================================= */}
       {activeTab === 'users' && <UsersRolesPanel me={session.username} canEdit={can(session.perms, 'users', 'edit')} />}
+
+      {activeTab === 'staff' && <StaffPanel canEdit={can(session.perms, 'staff', 'edit')} />}
 
       {activeTab === 'ai' && <AiPanel perms={session.perms} me={session.username} />}
 

@@ -6,7 +6,7 @@
  * Kullanıcı/rol yönetimi için bkz. lib/userStore.ts (Node). Ortam değişkeni kullanıcıları
  * (ADMIN_USERNAME/ADMIN_PASSWORD ve ADMIN_USERS) her zaman "Süper Yönetici" olarak giriş yapar.
  */
-import { packPerms, unpackPerms, type PermMap } from './perms';
+import { allEdit, packPerms, unpackPerms, type PermMap } from './perms';
 
 export const ADMIN_COOKIE = 'admin_session';
 const MAX_AGE_MS = 1000 * 60 * 60 * 12; // 12 saat
@@ -85,7 +85,8 @@ export async function parseSession(token?: string | null): Promise<Session | nul
     const p = JSON.parse(fromB64Url(body)) as SessionPayload;
     const age = Date.now() - Number(p.t);
     if (!p.u || !Number.isFinite(age) || age < 0 || age > MAX_AGE_MS) return null;
-    return { username: p.u, name: p.n || p.u, roleId: p.r, roleName: p.rn, perms: unpackPerms(p.p) };
+    // Süper Yönetici, sonradan eklenen modüllere yeniden giriş yapmadan da erişir
+    return { username: p.u, name: p.n || p.u, roleId: p.r, roleName: p.rn, perms: p.r === 'owner' ? allEdit() : unpackPerms(p.p) };
   } catch {
     return null;
   }
