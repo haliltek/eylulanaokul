@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { BlogPostItem } from '@/types/cms';
+import RichText from '@/components/common/RichText';
 import { formatDateTR } from '@/lib/content';
 import { blogPageContent } from '@/data/content/blogPage';
 
@@ -97,11 +98,7 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({ post, relatedPosts, 
           {/* Dinamik Paragraf Blokları */}
           <div className="space-y-5 text-slate-700 text-sm sm:text-base leading-relaxed font-sans">
             {post.content && post.content.length > 0 ? (
-              post.content.map((paragraph, idx) => (
-                <p key={idx} className="leading-relaxed">
-                  {paragraph}
-                </p>
-              ))
+              <RichText blocks={post.content} />
             ) : (
               <p className="leading-relaxed">
                 Özel Eylül Anaokulu uzman eğitim kadrosu tarafından hazırlanan bu çalışma, okul öncesi dönem çocuklarının gelişimsel dönüm noktalarını sağlıklı ve güvenli bir iklimde geçirmelerine rehberlik etmektedir.

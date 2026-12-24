@@ -185,6 +185,20 @@ export const CONTENT_PATCHES: Patch[] = [
       return changed;
     },
   },
+  {
+    // YouTube kanal adresinin sonundaki "4976" eksikti
+    id: '2026-12-youtube-adresi',
+    replacements: [],
+    run: (store) => {
+      const ss = store.siteSettings as unknown as Record<string, any> | undefined;
+      if (!ss) return false;
+      if (!ss.youtubeUrl || /@eylulcocukakademisi\/?$/i.test(String(ss.youtubeUrl).trim())) {
+        ss.youtubeUrl = 'https://www.youtube.com/@eylulcocukakademisi4976';
+        return true;
+      }
+      return false;
+    },
+  },
 ];
 
 /** Bir değerin içindeki tüm metinlerde değişiklikleri uygular; değişiklik olduysa true döner. */

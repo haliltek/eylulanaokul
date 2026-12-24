@@ -28,6 +28,8 @@ git log --oneline -3
 
 echo "=== 4/5 Derleme ve yeniden baslatma ==="
 $DC up -d --build
+# nginx.conf degisikligi konteyneri yeniden olusturmaz; yapilandirmayi yeniden yukle
+$DC exec -T anaokulu_web nginx -s reload >/dev/null 2>&1 || $DC restart anaokulu_web
 
 echo "=== 5/5 Kontrol ==="
 for i in $(seq 1 30); do

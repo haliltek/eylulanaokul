@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { AdminCredit } from './components/AdminCredit';
 import { BlogSeoBox } from './components/BlogSeoBox';
+import RichTextEditor from './components/RichTextEditor';
 import { blogSeoChecks, createEmptySeoData } from '@/lib/seo';
 import { DashboardAnalytics, SeoCenter } from './components/SeoPanels';
 import Link from 'next/link';
@@ -605,13 +606,10 @@ export const AdminDashboardClient: React.FC<AdminDashboardClientProps> = ({ init
                   </div>
 
                   <div>
-                    <label className="font-bold text-slate-700 block mb-1">Makale İçeriği (Paragraflar)</label>
-                    <textarea
-                      rows={6}
-                      value={Array.isArray(editingPost.content) ? editingPost.content.join('\n\n') : editingPost.content}
-                      onChange={(e) => setEditingPost({ ...editingPost, content: e.target.value.split('\n\n') })}
-                      className="w-full p-2.5 border border-slate-200 rounded-lg font-normal leading-relaxed text-slate-800"
-                      placeholder="Paragrafları iki satır boşluk bırakarak yazınız..."
+                    <label className="font-bold text-slate-700 block mb-1">Makale İçeriği</label>
+                    <RichTextEditor
+                      value={Array.isArray(editingPost.content) ? editingPost.content.join('\n\n') : String(editingPost.content || '')}
+                      onChange={(v) => setEditingPost({ ...editingPost, content: v.split('\n\n') })}
                     />
                   </div>
 
@@ -951,6 +949,28 @@ export const AdminDashboardClient: React.FC<AdminDashboardClientProps> = ({ init
                 className="w-full p-2.5 rounded-lg border border-slate-200"
               />
             </div>
+            {([
+              ['email', 'E-posta Adresi'],
+              ['instagramUrl', 'Instagram Adresi'],
+              ['facebookUrl', 'Facebook Adresi'],
+              ['youtubeUrl', 'YouTube Adresi'],
+              ['linkedinUrl', 'LinkedIn Adresi'],
+            ] as const).map(([key, label]) => (
+              <div key={key}>
+                <label className="font-semibold text-slate-700 block mb-1">{label}</label>
+                <input
+                  type="text"
+                  value={(data.siteSettings as any)[key] || ''}
+                  onChange={(e) => {
+                    const updated = { ...data };
+                    (updated.siteSettings as any)[key] = e.target.value.trim();
+                    setData(updated);
+                  }}
+                  placeholder={key === 'email' ? 'info@ornek.com' : 'https://...'}
+                  className="w-full p-2.5 rounded-lg border border-slate-200"
+                />
+              </div>
+            ))}
             <div className="md:col-span-2">
               <label className="font-semibold text-slate-700 block mb-1">Açık Adres</label>
               <input

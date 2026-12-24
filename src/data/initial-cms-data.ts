@@ -20,7 +20,7 @@ export const initialCmsData: CmsStore = {
     "googleMapsUrl": "https://maps.google.com/?q=Ozel+Eylul+Anaokulu+Kars",
     "instagramUrl": "https://www.instagram.com/eylulanaokul/",
     "facebookUrl": "https://facebook.com/eylulcocukakademisi",
-    "youtubeUrl": "https://youtube.com/@eylulcocukakademisi",
+    "youtubeUrl": "https://www.youtube.com/@eylulcocukakademisi4976",
     "linkedinUrl": "https://linkedin.com/company/eylulcocukakademisi",
     "whatsappNumber": "905515893212",
     "academicYear": "2024 - 2025",
