@@ -1,5 +1,5 @@
 /** Anthropic Messages API istemcisi (araç kullanımı destekli, bağımlılıksız). */
-import { addUsage, assertWithinBudget, getApiKey, getSettings } from './store';
+import { addUsage, assertWithinBudget, getApiKey, getSettings, keyStatus } from './store';
 
 export type Block =
   | { type: 'text'; text: string }
@@ -11,11 +11,11 @@ export interface ToolDef { name: string; description: string; input_schema: Reco
 
 export interface ClaudeResponse { content: Block[]; stop_reason: string; usage: { input_tokens: number; output_tokens: number } }
 
-export async function callClaude(opts: { system: string; messages: Msg[]; tools?: ToolDef[]; maxTokens?: number; signal?: AbortSignal }): Promise<ClaudeResponse> {
+export async function callClaude(opts: { system: string; messages: Msg[]; tools?: ToolDef[]; maxTokens?: number; signal?: AbortSignal; apiKey?: string }): Promise<ClaudeResponse> {
   const s = getSettings();
-  const key = getApiKey();
+  const key = opts.apiKey || getApiKey();
   if (!s.enabled) throw new Error('AI özelliği kapalı. AI Ayarları’ndan açın.');
-  if (!key) throw new Error('Claude API anahtarı tanımlı değil. AI Ayarları’na anahtarınızı ekleyin.');
+  if (!key) throw new Error(keyStatus() === 'undecryptable' ? 'Kayıtlı anahtar çözülemedi (sunucudaki ADMIN_SECRET/ADMIN_PASSWORD değişmiş olabilir). Anahtarı yeniden girip kaydedin.' : 'Claude API anahtarı tanımlı değil. AI Ayarları’na anahtarınızı ekleyin.');
   assertWithinBudget();
 
   const res = await fetch('https://api.anthropic.com/v1/messages', {

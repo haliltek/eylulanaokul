@@ -38,6 +38,11 @@ export const MODELS = [
 export interface AiSettings {
   enabled: boolean;
   apiKeyEnc?: string;
+  /** Maliyet raporu için (isteğe bağlı) Admin API anahtarı, sk-ant-admin… */
+  adminKeyEnc?: string;
+  /** Kullanıcının Console'a yüklediği toplam kredi (USD) ve bu kredinin yüklendiği tarih (kalan hesabı için) */
+  creditUsd?: number;
+  creditSince?: string;
   model: string;
   maxTokens: number;
   /** Bir istekte AI'nın art arda kullanabileceği en fazla araç adımı */
@@ -101,19 +106,31 @@ export function getApiKey(): string {
   return decryptSecret(getSettings().apiKeyEnc) || process.env.ANTHROPIC_API_KEY || '';
 }
 
+export function getAdminKey(): string {
+  return decryptSecret(getSettings().adminKeyEnc) || process.env.ANTHROPIC_ADMIN_KEY || '';
+}
+
+/** Anahtar durumu: kayıtlı ama çözülemiyorsa (ADMIN_SECRET/ADMIN_PASSWORD değişmiş) ayrıca bildirilir. */
+export function keyStatus(): 'ok' | 'none' | 'undecryptable' {
+  const s = getSettings();
+  if (getApiKey()) return 'ok';
+  return s.apiKeyEnc ? 'undecryptable' : 'none';
+}
+
 /** Tarayıcıya giden görünüm: anahtar asla düz gönderilmez. */
 export function publicSettings() {
   const s = getSettings();
   const key = getApiKey();
-  const { apiKeyEnc: _e, ...rest } = s;
-  return { ...rest, hasKey: !!key, keyHint: key ? `${key.slice(0, 7)}…${key.slice(-4)}` : '', keyFromEnv: !s.apiKeyEnc && !!process.env.ANTHROPIC_API_KEY };
+  const { apiKeyEnc: _e, adminKeyEnc: _a, ...rest } = s;
+  const ak = getAdminKey();
+  return { ...rest, keyStatus: keyStatus(), hasAdminKey: !!ak, adminKeyHint: ak ? `${ak.slice(0, 11)}…${ak.slice(-4)}` : '', hasKey: !!key, keyHint: key ? `${key.slice(0, 7)}…${key.slice(-4)}` : '', keyFromEnv: !s.apiKeyEnc && !!process.env.ANTHROPIC_API_KEY };
 }
 
-export function saveSettings(input: Partial<AiSettings> & { apiKey?: string; clearKey?: boolean }): void {
+export function saveSettings(input: Partial<AiSettings> & { apiKey?: string; clearKey?: boolean; adminKey?: string; clearAdminKey?: boolean }): void {
   const cur = getSettings();
   const next: AiSettings = { ...cur };
   if (typeof input.enabled === 'boolean') next.enabled = input.enabled;
-  if (typeof input.model === 'string' && MODELS.some((m) => m.id === input.model)) next.model = input.model;
+  if (typeof input.model === 'string' && /^claude-[a-z0-9._-]{3,80}$/i.test(input.model)) next.model = input.model;
   if (Number.isFinite(input.maxTokens)) next.maxTokens = Math.min(16000, Math.max(512, Number(input.maxTokens)));
   if (Number.isFinite(input.maxToolSteps)) next.maxToolSteps = Math.min(20, Math.max(1, Number(input.maxToolSteps)));
   if (Number.isFinite(input.monthlyTokenLimit)) next.monthlyTokenLimit = Math.max(0, Number(input.monthlyTokenLimit));
@@ -121,10 +138,18 @@ export function saveSettings(input: Partial<AiSettings> & { apiKey?: string; cle
   if (typeof input.allowAutoPublish === 'boolean') next.allowAutoPublish = input.allowAutoPublish;
   if (typeof input.allowCodeProposals === 'boolean') next.allowCodeProposals = input.allowCodeProposals;
   if (typeof input.sharePersonalData === 'boolean') next.sharePersonalData = input.sharePersonalData;
+  if (input.creditUsd !== undefined && input.creditUsd !== null) next.creditUsd = Number.isFinite(Number(input.creditUsd)) ? Math.max(0, Number(input.creditUsd)) : undefined;
+  if (typeof input.creditSince === 'string') next.creditSince = /^\d{4}-\d{2}-\d{2}$/.test(input.creditSince) ? input.creditSince : undefined;
+  if (input.clearAdminKey) next.adminKeyEnc = undefined;
+  if (input.adminKey && input.adminKey.trim()) {
+    const k = input.adminKey.trim();
+    if (!/^sk-ant-admin[A-Za-z0-9_\-]{10,}$/.test(k)) throw new Error('Geçersiz Admin API anahtarı (sk-ant-admin… ile başlamalı; Console > Settings > Admin keys).');
+    next.adminKeyEnc = encryptSecret(k);
+  }
   if (input.clearKey) next.apiKeyEnc = undefined;
   if (input.apiKey && input.apiKey.trim()) {
     const k = input.apiKey.trim();
-    if (!/^sk-ant-[A-Za-z0-9_\-]{20,}$/.test(k)) throw new Error('Geçersiz API anahtarı biçimi (sk-ant-… ile başlamalı).');
+    if (!/^sk-ant-[A-Za-z0-9_\-]{20,}$/.test(k) || /^sk-ant-admin/.test(k)) throw new Error('Geçersiz API anahtarı biçimi (sk-ant-… ile başlamalı; Admin anahtarı buraya girilmez).');
     next.apiKeyEnc = encryptSecret(k);
   }
   next.updatedAt = new Date().toISOString();
