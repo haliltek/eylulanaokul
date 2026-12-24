@@ -128,3 +128,7 @@ temp/
 data/cms-store.json
 uploads/*
 !uploads/.gitkeep
+
+# AI / kullanıcı verileri (anahtar ve şifre özeti içerir)
+data/*
+!data/.gitkeep

@@ -11,17 +11,21 @@ import { CmsStore, BlogPostItem, CrmLead } from '@/types/cms';
 import { MediaField, ImageField } from './components/ImageField';
 import { ContentEditor } from './components/ContentEditor';
 import { SITE_CONTENT, PAGE_META, type SiteContent, type PageKey } from '@/data/content';
+import { can, type PermMap, type ModuleKey } from '@/lib/perms';
+import { UsersRolesPanel } from './components/UsersRolesPanel';
+import { AiPanel } from './components/ai/AiPanel';
 
 type AdminData = Omit<CmsStore, 'pages'> & { pages: SiteContent };
 
 interface AdminDashboardClientProps {
   initialData: AdminData;
+  session: { username: string; name: string; roleName: string; perms: PermMap };
 }
 
-export const AdminDashboardClient: React.FC<AdminDashboardClientProps> = ({ initialData }) => {
+export const AdminDashboardClient: React.FC<AdminDashboardClientProps> = ({ initialData, session }) => {
   const [data, setData] = useState<AdminData>(initialData);
   const [dirtyPages, setDirtyPages] = useState<Set<string>>(new Set());
-  const [activeTab, setActiveTab] = useState<'dashboard' | 'seo' | 'blog' | 'cms' | 'media' | 'meals' | 'messages' | 'settings'>('dashboard');
+  const [activeTab, setActiveTab] = useState<'dashboard' | 'seo' | 'blog' | 'cms' | 'media' | 'meals' | 'messages' | 'settings' | 'users' | 'ai'>('dashboard');
   const [selectedCmsPage, setSelectedCmsPage] = useState<PageKey>('home');
   const [seoSubTab, setSeoSubTab] = useState<'analytics' | 'audit' | 'serp'>('analytics');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -198,8 +202,15 @@ export const AdminDashboardClient: React.FC<AdminDashboardClientProps> = ({ init
     },
     { title: 'İletişim', items: [{ key: 'messages', label: 'Gelen Mesajlar', icon: 'mail', badge: data.crmLeads.length }] },
     { title: 'Pazarlama', items: [{ key: 'seo', label: 'SEO & Analitik', icon: 'monitoring' }] },
-    { title: 'Sistem', items: [{ key: 'settings', label: 'Site & İletişim Ayarları', icon: 'settings' }] },
-  ];
+    { title: 'Yapay Zeka', items: [{ key: 'ai', label: 'AI Otomasyon', icon: 'smart_toy' }] },
+    {
+      title: 'Sistem',
+      items: [
+        { key: 'settings', label: 'Site & İletişim Ayarları', icon: 'settings' },
+        { key: 'users', label: 'Kullanıcılar & Roller', icon: 'admin_panel_settings' },
+      ],
+    },
+  ].map((g) => ({ ...g, items: g.items.filter((i: { key: string }) => i.key === 'dashboard' || can(session.perms, i.key as ModuleKey, 'view')) })).filter((g) => g.items.length > 0);
   const currentLabel = navGroups.flatMap((g) => g.items).find((i) => i.key === activeTab)?.label || 'Yönetim';
 
   const goTab = (key: string) => {
@@ -324,8 +335,8 @@ export const AdminDashboardClient: React.FC<AdminDashboardClientProps> = ({ init
             {data.crmLeads.length > 0 && <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-[#E5880B]" />}
           </button>
           <div className="flex items-center gap-2 pl-2 sm:pl-3 border-l border-slate-200">
-            <span className="w-8 h-8 rounded-full bg-[#0E4984] text-white text-xs font-bold flex items-center justify-center">YN</span>
-            <span className="hidden sm:block text-xs font-semibold text-slate-700 leading-tight">Yönetici<span className="block text-[10px] text-slate-400 font-normal">Eylül Akademi Kars</span></span>
+            <span className="w-8 h-8 rounded-full bg-[#0E4984] text-white text-xs font-bold flex items-center justify-center">{session.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toLocaleUpperCase('tr')}</span>
+            <span className="hidden sm:block text-xs font-semibold text-slate-700 leading-tight">{session.name}<span className="block text-[10px] text-slate-400 font-normal">{session.roleName}</span></span>
           </div>
         </div>
       </header>
@@ -880,6 +891,10 @@ export const AdminDashboardClient: React.FC<AdminDashboardClientProps> = ({ init
       {/* ========================================================================= */}
       {/* 8. SİTE & İLETİŞİM AYARLARI                                               */}
       {/* ========================================================================= */}
+      {activeTab === 'users' && <UsersRolesPanel me={session.username} canEdit={can(session.perms, 'users', 'edit')} />}
+
+      {activeTab === 'ai' && <AiPanel perms={session.perms} me={session.username} />}
+
       {activeTab === 'settings' && (
         <div className="bg-white rounded-xl border border-slate-200 shadow-xs p-6 space-y-6">
           <div className="flex items-center justify-between border-b border-slate-100 pb-4">
