@@ -6,8 +6,8 @@ import { can, moduleForApi } from '@/lib/perms';
 const PROTECTED_WRITE_API = ['/api/cms', '/api/blog', '/api/media', '/api/meals', '/api/settings', '/api/social', '/api/hr', '/api/seo'];
 // Okuması da kişisel veri içeren API'ler
 const PROTECTED_READ_API = ['/api/crm'];
-// Tüm yöntemleri yönetici girişi gerektiren API'ler (SEO ayarları, API anahtarları)
-const PROTECTED_ALL_API = ['/api/seo', '/api/users', '/api/ai'];
+// Tüm yöntemleri yönetici girişi gerektiren API'ler (SEO ayarları, API anahtarları, personel verileri)
+const PROTECTED_ALL_API = ['/api/seo', '/api/users', '/api/ai', '/api/staff'];
 
 /** Sayfa yolunu kök şablona iletir (etiketler yönetim panelinde yüklenmesin diye). */
 function pass(req: NextRequest) {

@@ -151,7 +151,19 @@ Instagram ve diğer sosyal ağlarda paylaşacağınız içerikleri önceden plan
 
 ---
 
-## 🆘 10. DESTEK VE YARDIM
+## 🗓️ 10. DERS PROGRAMI VE PERSONEL HESAPLARI
+
+Sol menüden **"Ders Programı & Personel"** bölümüne girin. Bu bölüm yalnızca yönetim panelinde çalışır; web sitesinde görünmez.
+
+- **Sekmeler:** Ders programı, maaş–ek ders–yemek, dinlenme, fazla mesai, izin, öğretmen ve etkinlikler, kurallar.
+- **Kayıt:** Değişiklikler kendiliğinden sunucuya kaydedilir (sağ üstte "Kaydedildi" yazar).
+- **Yetki:** Başlangıçta yalnız Süper Yönetici görür. Başka bir role açmak için **Kullanıcılar & Roller > Yetkiler** ekranında "Ders Programı & Personel" satırını "Görüntüle" veya "Düzenle" yapın. Ücret ve doğum tarihi gibi kişisel veriler içerir.
+- **Yeni ücret dönemi (Ocak/Temmuz):** Maaş sekmesinde ilk geçerli ayı seçin, **"Yeni dönem başlat"** deyip yeni rakamları girin. Önceki ayların hesabı değişmez.
+- **Teknik not:** Veriler `data/staff.json` dosyasındadır; git'e yazılmaz.
+
+---
+
+## 🆘 11. DESTEK VE YARDIM
 
 Panel kullanımı sırasında herhangi bir sorunuz veya desteğe ihtiyacınız olduğunda teknik ekibimizle iletişime geçebilirsiniz.
 
