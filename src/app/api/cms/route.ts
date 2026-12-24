@@ -1,16 +1,10 @@
 import { NextResponse } from 'next/server';
 import db from '@/lib/db';
 import { isPageKey } from '@/data/content';
-import { ADMIN_COOKIE, authEnabled, verifySessionToken } from '@/lib/adminAuth';
+import { requireAdmin } from '@/lib/requireAdmin';
+import { can } from '@/lib/perms';
 
 export const dynamic = 'force-dynamic';
-
-async function isAdmin(request: Request): Promise<boolean> {
-  if (!authEnabled()) return true;
-  const cookie = request.headers.get('cookie') || '';
-  const token = cookie.split(/;\s*/).find((c) => c.startsWith(`${ADMIN_COOKIE}=`))?.slice(ADMIN_COOKIE.length + 1);
-  return verifySessionToken(token ? decodeURIComponent(token) : null);
-}
 
 /**
  * GET /api/cms?section=<sayfa>   → sayfanın sitede görünen içeriği (herkese açık)
@@ -21,10 +15,12 @@ export async function GET(request: Request) {
   try {
     const section = new URL(request.url).searchParams.get('section');
     if (!section) {
-      if (!(await isAdmin(request))) {
-        return NextResponse.json({ success: false, error: 'Yetkisiz erişim.' }, { status: 401 });
-      }
-      return NextResponse.json({ success: true, data: { ...(await db.getStore()), pages: await db.getAllPages() } });
+      const auth = await requireAdmin(request, 'cms', 'view');
+      if ('error' in auth) return auth.error;
+      const store: any = { ...(await db.getStore()), pages: await db.getAllPages() };
+      // Kişisel veriler yalnız "Mesajlar & Başvurular" yetkisi olanlara
+      if (!can(auth.session.perms, 'messages', 'view')) { store.crmLeads = []; store.jobApplications = []; }
+      return NextResponse.json({ success: true, data: store });
     }
     if (section === 'settings') return NextResponse.json({ success: true, data: await db.getSiteSettings() });
     if (isPageKey(section)) return NextResponse.json({ success: true, data: await db.getPage(section) });

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 import { getSeoGlobal, siteBaseUrl } from '@/lib/seoMeta';
 import { GoogleTags, GtmNoScript, MetaPixel, MetaPixelNoScript } from '@/components/common/GoogleTags';
+import { publicCustomCode } from '@/lib/ai/codeStore';
 import './globals.css';
 
 // Yazı tipleri derleme sırasında indirilmez (sunucu derlemesi Google Fonts'a bağlı kalmasın);
@@ -32,6 +33,8 @@ export default async function RootLayout({
   const pathname = (await headers()).get('x-pathname') || '';
   const isAdmin = pathname.startsWith('/admin');
   const g = isAdmin ? null : await getSeoGlobal();
+  // Yönetici onayından geçmiş özel CSS/JS (AI Kod Önerileri); yönetim panelinde yüklenmez
+  const custom = isAdmin ? { css: '', js: '' } : publicCustomCode();
   return (
     <html
       lang="tr"
@@ -40,6 +43,7 @@ export default async function RootLayout({
       <head>
         {g && <GoogleTags ids={g.googleTagIds} />}
         {g && <MetaPixel ids={g.metaPixelIds} />}
+        {custom.css && <style id="ozel-css" dangerouslySetInnerHTML={{ __html: custom.css }} />}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
@@ -55,6 +59,7 @@ export default async function RootLayout({
         {g && <GtmNoScript ids={g.googleTagIds} />}
         {g && <MetaPixelNoScript ids={g.metaPixelIds} />}
         {children}
+        {custom.js && <script id="ozel-js" dangerouslySetInnerHTML={{ __html: custom.js }} />}
       </body>
     </html>
   );

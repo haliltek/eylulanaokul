@@ -37,6 +37,7 @@ import { applyContentPatches } from './contentPatches';
 import { initialBlogData, initialSeoSuiteData } from '../data/initial-seo-blog';
 import { createEmptySeoData } from './seo';
 import type { AnalyticsEvent } from './analyticsEvent';
+import { emitEvent } from './ai/events';
 
 // Kalıcı JSON veri deposu dosya yolu
 const DATA_DIR = path.resolve(process.cwd(), 'data');
@@ -275,6 +276,7 @@ class CmsDatabase {
     if (post.id) {
       const idx = store.blog.posts.findIndex(p => p.id === post.id);
       if (idx !== -1) {
+        const wasPublished = store.blog.posts[idx].status === 'published';
         store.blog.posts[idx] = {
           ...store.blog.posts[idx],
           ...post,
@@ -282,6 +284,7 @@ class CmsDatabase {
           views: post.views !== undefined ? post.views : store.blog.posts[idx].views
         } as BlogPostItem;
         await this.persist();
+        if (!wasPublished && store.blog.posts[idx].status === 'published') emitEvent('blog.published', { id: store.blog.posts[idx].id, title: store.blog.posts[idx].title });
         return store.blog.posts[idx];
       }
     }
@@ -309,6 +312,7 @@ class CmsDatabase {
 
     store.blog.posts.unshift(newPost);
     await this.persist();
+    if (newPost.status === 'published') emitEvent('blog.published', { id: newPost.id, title: newPost.title });
     return newPost;
   }
 
@@ -527,6 +531,7 @@ class CmsDatabase {
     };
     store.crmLeads.unshift(newLead);
     await this.persist();
+    emitEvent('lead.created', { id: newLead.id, childAge: newLead.childAge, desiredClass: newLead.desiredClass, source: newLead.source, form: newLead.formName });
     return newLead;
   }
 
@@ -615,6 +620,7 @@ class CmsDatabase {
     };
     store.jobApplications.unshift(newApp);
     await this.persist();
+    emitEvent('job.applied', { id: newApp.id, position: newApp.positionTitle, experienceYears: newApp.experienceYears });
     return newApp;
   }
 
