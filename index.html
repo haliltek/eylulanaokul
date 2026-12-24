@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eylül Anaokulu – Ders programı ve personel hesapları</title>
+<meta name="claude:search" content="Bir anaokulunun 30 dakikalık bloklardan oluşan haftalık sınıf programlarını, sınıf başına iki öğretmenle tutan ve öğretmen çakışmalarını, dinlenme saatlerini denetleyen araç. Girilen derslerden 40 dakikalık ders saatine çevrilerek ek ders hesaplanır; fazla mesai ve yıllık izin hesapları da yapılır. Lacivert-altın renkli, sekmeli bir okul yönetim paneli.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sakin, düzenli, okul idaresinin günlük aracı
+   IDEA: sınıf panosundaki haftalık plan çizelgesi + puantaj defteri
+   PICTURE: 30 dakikalık renkli bloklardan oluşan haftalık çizelge; hesaplarda büyük sonuç kartı
+   COLOUR/TYPE: Eylül laciverti, altın sarısı, yaprak yeşili; Nunito
+   LAYOUT: lacivert üst bant + sekmeler; her sekmede önce iş, sonra açıklama */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1622);--card:light-dark(#f4f6fa,#15212f);--ink:light-dark(#14202e,#e6edf5);--mut:light-dark(#5a6878,#9fb0c2);--line:light-dark(#dbe1ea,#26364a);--navy:#0f3560;--gold:#d9a859;--leaf:#3f8a35;--bad:#c0392b;--acc:light-dark(#0f3560,#8fb6e8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0 0 .4em;text-wrap:balance}h2{font-size:28px}h3{font-size:19px}
+.band{padding:clamp(20px,3vw,40px) max(4vw,14px)}.wrap{max-width:1240px;margin:0 auto}
+input,select,button,textarea{font:inherit;font-size:16px}input,select{padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:40px}
+button{min-height:42px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;cursor:pointer}
+button.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+table{border-collapse:collapse;width:100%}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}th{font-size:13px;color:var(--mut);font-weight:700}
+td.n,th.n{text-align:right;white-space:nowrap}.scroll{overflow-x:auto}.mut{color:var(--mut);font-size:14px}.small{font-size:13px}
+.card{background:var(--card);border-radius:14px;padding:16px}.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.row label{display:grid;gap:3px;font-size:13px;color:var(--mut);font-weight:700}
+.big{font-size:clamp(30px,5vw,46px);font-weight:800;line-height:1;color:var(--acc)}
+.warn{border-left:4px solid var(--bad);padding:8px 12px;background:var(--card);border-radius:8px;margin:8px 0}
+.ok{border-left:4px solid var(--leaf);padding:8px 12px;background:var(--card);border-radius:8px;margin:8px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0]?.cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{background:var(--navy);color:#fff;padding:14px max(4vw,14px) 0}
+.top .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+.logo{background:#fff;border-radius:12px;padding:6px 10px;width:220px;flex:none}.logo svg{display:block;width:100%;height:auto}
+.top h1{font-size:clamp(22px,3vw,30px);margin:0}.top p{margin:2px 0 0;color:#c9d6e8;font-size:14px}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:14px;max-width:1240px;margin-inline:auto}
+.tabs button{flex:none;background:transparent;color:#dbe6f4;border:0;border-radius:10px 10px 0 0;min-height:46px}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+</style>
+<header class="top">
+ <div class="wrap">
+  <div class="logo" aria-label="Eylül Anaokulu Çocuk Akademisi logosu"><svg xmlns="http://www.w3.org/2000/svg" viewBox="30 450 1200 340"><rect x="30" y="450" width="1200" height="340" fill="#ffffff"/><g fill="none" stroke="#0f3560" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"><path d="M78 580 V695 M78 580 H172 M78 637 H150 M78 695 H172"/><path d="M226 580 L274 655 L322 580 M274 655 V695"/><path d="M366 580 V695 H425"/><path d="M655 580 V695 H738"/></g><path d="M470 632 V652 A60 60 0 0 0 590 652 V632" fill="none" stroke="#d9a859" stroke-width="38" stroke-linecap="round"/><circle cx="487" cy="583" r="18" fill="#0f3560"/><circle cx="577" cy="583" r="18" fill="#0f3560"/><path d="M680 575 C670 522 706 486 764 474 C770 530 736 575 680 575 Z" fill="#3f8a35"/><path d="M690 566 C705 535 725 510 750 488" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/><path d="M698 607 C705 575 737 556 777 553 C774 590 742 612 698 607 Z" fill="#6aa84f"/><path d="M708 600 C725 585 745 570 765 562" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/><g stroke="#0f3560" stroke-width="3" stroke-linecap="round"><line x1="57" y1="757" x2="185" y2="757"/><line x1="645" y1="757" x2="770" y2="757"/></g><text x="205" y="770" font-family="Arial, Helvetica, sans-serif" font-size="36" fill="#0f3560" textLength="420" lengthAdjust="spacing">ANAOKULU</text><line x1="820" y1="555" x2="820" y2="768" stroke="#0f3560" stroke-width="4" stroke-linecap="round"/><g font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="62" fill="#0f3560"><text x="853" y="640" textLength="242" lengthAdjust="spacingAndGlyphs">ÇOCUK</text><text x="853" y="722" textLength="347" lengthAdjust="spacingAndGlyphs">AKADEMİSİ</text></g></svg></div>
+  <div><h1>Ders programı ve personel hesapları</h1><p>30 dakikalık uygulama programı · ek ders · dinlenme · fazla mesai · izin</p></div>
+ </div>
+ <nav class="tabs" role="tablist">
+  <button role="tab" data-tab="program" aria-selected="true">Ders programı</button>
+  <button role="tab" data-tab="ekders">Maaş, ek ders, yemek</button>
+  <button role="tab" data-tab="dinlenme">Dinlenme</button>
+  <button role="tab" data-tab="mesai">Fazla mesai</button>
+  <button role="tab" data-tab="izin">İzin</button>
+  <button role="tab" data-tab="ayar">Öğretmen ve etkinlikler</button>
+  <button role="tab" data-tab="mevzuat">Kurallar</button>
+ </nav>
+</header>
+
+<style>
+.tt{min-width:760px}.tt th,.tt td{border:1px solid var(--line);text-align:center;padding:3px}
+.tt .tm{font-size:12px;color:var(--mut);white-space:nowrap;text-align:right;width:96px}
+.cell select{width:100%;border:0;border-radius:7px;font-size:13px;font-weight:700;padding:5px 4px;min-height:34px;color:#13202e;text-align:center}
+.cell.rut select{font-weight:600;color:#4b5868}
+.cell.bad select{outline:3px solid var(--bad)}
+.cell small{display:block;font-size:11px;color:var(--mut);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cell small b{color:var(--leaf)}
+.tcell{font-size:12px;font-weight:700;border-radius:7px;padding:6px 4px;color:#13202e;line-height:1.25}
+.tcell.rest{background:repeating-linear-gradient(45deg,#e7efe2,#e7efe2 6px,#d6e6cd 6px,#d6e6cd 12px)}
+.tcell.bad{outline:3px solid var(--bad)}
+.out{color:var(--mut);font-size:12px;background:var(--card)}
+</style>
+<main>
+<section class="band" id="p-program" role="tabpanel"><div class="wrap">
+ <div class="row" style="justify-content:space-between;margin-bottom:12px">
+  <div><h2>Haftalık uygulama programı</h2><p class="mut" style="margin:0">Her hafta aynı tekrar eden 30 dakikalık program. Kutucuktan etkinliği değiştirebilirsiniz; altında dersi yürüten öğretmen ve dinlenmedeki öğretmen yazar.</p></div>
+  <div class="row">
+   <label>Görünüm<select id="view"></select></label>
+   <button id="copyProg">Tabloyu kopyala</button>
+  </div>
+ </div>
+ <div id="status"></div>
+ <div id="progOut" style="display:grid;gap:24px"></div>
+ <details style="margin-top:22px"><summary style="cursor:pointer;font-weight:800">Haftalık etkinlik dağılımı (sınıf bazında)</summary><div class="scroll" style="margin-top:10px"><table id="dist"></table></div></details>
+</div></section>
+
+<section class="band" id="p-ekders" role="tabpanel" hidden><div class="wrap">
+ <h2>Aylık maaş, ek ders ve yemek bedeli</h2>
+ <p class="mut">Üç aşamalı hesap: <b>1</b> haftada 20 saate kadar olan ders için maaş karşılığı asgari ücret · <b>2</b> 20 saatin üstü için ek ders · <b>3</b> fiilen çalışılan gün başına yemek kartı bedeli. Ders saati: rutin bloklar hariç (serbest oyun dahil) dakikalar toplanıp 40’a bölünür. İngilizce öğretmenlerinde 15 saat esas alınır; 2 yaş öğretmenlerine ek ders hesaplanmaz.</p>
+ <div class="grid2" style="align-items:start">
+  <div class="card">
+   <div class="row"><label>Ay<input type="month" id="ekAy"></label><label>Hafta sayısı (ek ders)<input type="number" step="0.2" id="ekHafta" style="width:90px"></label></div>
+   <p class="mut small" id="ekHaftaNot"></p>
+   <p class="small" style="margin:6px 0 0"><b>Kullanılan resmî rakamlar:</b> <span id="rateNot"></span></p>
+   <h3 style="margin-top:12px">1 · Asgari ücret</h3>
+   <div class="row"><label>Brüt ₺<input type="number" step="0.01" id="asgB" style="width:120px"></label><label>Net ₺<input type="number" step="0.01" id="asgN" style="width:120px"></label><label>İşveren SGK + işsizlik %<input type="number" step="0.01" id="isv" style="width:90px"></label></div>
+   <h3 style="margin-top:12px">2 · Ek ders</h3>
+   <div class="row"><label>Saat ücreti (brüt ₺)<input type="number" step="0.01" id="ekUcret" style="width:110px"></label><label>Memur aylık katsayısı<input type="number" step="0.000001" id="katsayi" style="width:120px"></label><button id="emsal">MEB ücretini uygula</button></div>
+   <div class="row" style="margin-top:8px"><label>Gelir vergisi dilimi %<input type="number" step="1" id="gv" style="width:80px"></label><label>Damga vergisi ‰<input type="number" step="0.01" id="dv" style="width:90px"></label></div>
+   <h3 style="margin-top:12px">3 · Yemek kartı</h3>
+   <div class="row"><label>Günlük tutar (KDV dahil ₺)<input type="number" step="0.01" id="yemek" style="width:110px"></label></div>
+   <p class="mut small" id="yemekNot"></p>
+  </div>
+  <div class="card"><div class="mut">Bu ay öğretmenlere toplam ödeme (net)</div><div class="big" id="ekTop">–</div><div id="ekTop2" style="margin-top:10px"></div></div>
+ </div>
+ <div class="scroll" style="margin-top:16px"><table id="ekTbl" class="stack"></table></div>
+ <div class="row" style="margin-top:10px"><button id="copyEk">Tabloyu kopyala (Excel’e yapıştırılır)</button></div>
+ <p class="mut small">Ek ders net hesabı: brütten işçi SGK %14 ve işsizlik %1 düşülür, kalan matrahtan seçilen dilimde gelir vergisi, brütten damga vergisi alınır. Asgari ücret istisnası maaş karşılığı kısımda kullanıldığı için ek dersin tamamı vergilenir. Yıl içinde kümülatif matrah arttıkça dilim yükselir; bordroda mali müşavirin hesabı esas alınır.</p>
+</div></section>
+
+<section class="band" id="p-dinlenme" role="tabpanel" hidden><div class="wrap">
+ <h2>Günlük 1 saatlik dinlenme çizelgesi</h2>
+ <p class="mut">Her öğretmen her gün 1 saat (iki blok) dinlenir. Dinlenme, sınıfta başka bir öğretmenin bulunduğu saatlere konur: 2 ve 3 yaşta uyku saatinde nöbetleşe; 4 ve 5 yaşta İngilizce, branş veya atölye saatlerinde. Bu çizelge imzalanıp personel dosyasında saklanmalıdır.</p>
+ <div id="restWarn"></div>
+ <div class="scroll"><table id="restTbl" class="stack"></table></div>
+ <div class="row" style="margin-top:10px"><button id="copyRest">Çizelgeyi kopyala</button></div>
+</div></section>
+
+<section class="band" id="p-mesai" role="tabpanel" hidden><div class="wrap">
+ <h2>Haftalık fazla mesai hesabı</h2>
+ <p class="mut">Sözleşmedeki haftalık süre 45 saattir. Okulun normal düzeni (08:00–17:30, günde 1 saat dinlenme) haftada 42,5 saat eder; fazla mesai yalnız bu düzenin aşıldığı haftalarda doğar.</p>
+ <div class="grid2" style="align-items:start">
+  <div class="card">
+   <div class="row"><label>Personel<select id="mPers"></select></label><label>Hafta başı (Pazartesi)<input type="date" id="mHafta"></label></div>
+   <div class="row" style="margin-top:8px"><label>Brüt aylık ücret ₺<input type="number" id="mBrut" style="width:130px"></label><label>Sözleşmedeki haftalık saat<input type="number" id="mSoz" style="width:90px"></label></div>
+   <div class="scroll" style="margin-top:12px"><table id="mTbl"></table></div>
+  </div>
+  <div class="card" id="mRes"></div>
+ </div>
+ <h3 style="margin-top:24px">Kaydedilen haftalar</h3>
+ <div class="scroll"><table id="mLog" class="stack"></table></div>
+ <div class="row" style="margin-top:10px"><button id="copyM">Kayıtları kopyala</button></div>
+</div></section>
+
+<section class="band" id="p-izin" role="tabpanel" hidden><div class="wrap">
+ <h2>Yıllık izin hesabı</h2>
+ <div class="grid2" style="align-items:start">
+  <div class="card">
+   <div class="row"><label>Personel<select id="iPers"></select></label><label>İşe giriş<input type="date" id="iGiris"></label><label>Doğum tarihi<input type="date" id="iDog"></label></div>
+   <div class="row" style="margin-top:8px"><label>Hesap tarihi<input type="date" id="iTar"></label><label style="display:flex;gap:6px;align-items:center;min-height:40px"><input type="checkbox" id="iCmt" style="min-height:auto"> Cumartesi iş günü sayılsın</label></div>
+   <h3 style="margin-top:16px">İzin kaydı ekle</h3>
+   <div class="row"><label>Başlangıç<input type="date" id="iBas"></label><label>Bitiş<input type="date" id="iBit"></label><label>Tür<select id="iTur"><option>Yıllık izin</option><option>Mazeret izni</option><option>Ücretsiz izin</option><option>Rapor</option></select></label><button class="pri" id="iEkle">Ekle</button></div>
+   <p class="mut small" id="iOn"></p>
+  </div>
+  <div class="card" id="iRes"></div>
+ </div>
+ <div class="scroll" style="margin-top:16px"><table id="iLog" class="stack"></table></div>
+ <div class="card" style="margin-top:20px"><h3>İşbaşı tarihi bulucu</h3><div class="row"><label>İzin başlangıcı<input type="date" id="dBas"></label><label>İş günü<input type="number" id="dGun" value="14" style="width:80px"></label></div><p id="dOut" style="font-weight:700;margin:10px 0 0"></p></div>
+</div></section>
+
+<style>.ed td{padding:4px}.ed input{width:100%}.ed input.num{width:70px;text-align:right}.x{min-height:36px;padding:0 10px}</style>
+<section class="band" id="p-ayar" role="tabpanel" hidden><div class="wrap" style="display:grid;gap:26px">
+ <div><h2>Öğretmenler</h2><p class="mut">Görev: sınıf, İngilizce veya branş öğretmeni. “Atölye” işaretli branş öğretmenleri Branş atölyesine birlikte girer.</p><div class="scroll"><table class="ed" id="tTeach"></table></div><button id="addTeach" style="margin-top:8px">Öğretmen ekle</button></div>
+ <div><h2>Sınıflar</h2><div class="scroll"><table class="ed" id="tClass"></table></div></div>
+ <div><h2>Etkinlikler ve yürüten</h2><p class="mut">Rutin etkinlikler ders sayılmaz. “Yürüten” sütunu varsayılandır; bir sınıfta başka öğretmen giriyorsa o sınıfın sütununda seçin.</p><div class="scroll"><table class="ed" id="tAct"></table></div><button id="addAct" style="margin-top:8px">Etkinlik ekle</button></div>
+ <div><h2>Resmî tatiller</h2><p class="mut">Satır başına bir gün: <code>YYYY-AA-GG</code>, yarım gün için arkasına <code>0.5</code>, sonra adı. 2027 dinî bayram tarihlerini Diyanet takviminden doğrulayın.</p><textarea id="hol" rows="8" style="width:100%;font:14px/1.5 ui-monospace,monospace;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"></textarea></div>
+ <div class="card"><button id="reset">Okulun programına geri dön</button> <span class="mut small">Yaptığınız değişiklikler silinir, fotoğraflardaki program yeniden yüklenir. Girdiğiniz her şey bu tarayıcıda saklanır.</span></div>
+</div></section>
+
+<style>.law{display:grid;gap:14px}.tag{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:99px;margin-right:6px;color:#fff}.z{background:var(--bad)}.i{background:var(--leaf)}.s{background:#b07d1e}</style>
+<section class="band" id="p-mevzuat" role="tabpanel" hidden><div class="wrap law">
+ <h2>Hesapların dayandığı kurallar</h2>
+ <div class="card"><h3><span class="tag i">Okul kuralı</span>Maaş, ek ders ve yemek</h3><ul><li>Her öğretmen haftada 20 saate kadar olan dersi için maaş karşılığı asgari ücret alır (2026: brüt 33.030 ₺, net 28.075,50 ₺).</li><li>Yemek bedeli sınıf ve İngilizce öğretmenlerine yemek kartıyla (Migros MoneyPay) verilir: fiilen çalışılan gün × 330 ₺ (KDV dahil). Branş öğretmenlerine yemek bedeli verilmez.</li><li>Bir blok 30 dakikadır. Öğretmenin haftalık ders dakikası 40’a bölünerek ders saatine çevrilir.</li><li>Rutin bloklar ders sayılmaz; serbest oyun sayılır.</li><li>Haftada 20 saat maaş karşılığı, üstü ek derstir. İngilizce öğretmenlerinde haftalık 15 saat esas alınır.</li><li>2 yaş sınıfındaki iki öğretmen her bloğa birlikte yazılır; ücretleri maaş karşılığının üstünde olduğundan ek ders hesaplanmaz.</li><li>Branş atölyesinde 4 ve 5 yaş birlikte çalışıyorsa, öğretmene aynı saat bir kez yazılır (birleşik grup).</li><li>Saat ücreti MEB’in brüt gündüz ek ders ücretidir: 140 gösterge × memur aylık katsayısı.</li></ul></div>
+ <div class="card"><h3><span class="tag s">Süre</span>Ocak 2027 güncellemesi</h3><p>Memur aylık katsayısı (Temmuz–Aralık 2026: 1,575512) ve asgari ücret Ocak 2027’de değişecek. Yeni katsayı açıklanınca “Ders saatleri ve ek ders” sekmesinde katsayıyı değiştirip “MEB ücretini uygula” düğmesine basın.</p></div>
+ <div class="card"><h3><span class="tag z">Zorunlu</span>Çalışma süresi ve dinlenme (4857 md. 41, 63, 68)</h3><ul><li>Haftalık 45 saati aşan çalışma fazla çalışmadır; %50 zamlı ödenir. Yılda en çok 270 saat.</li><li>7,5 saati aşan günlerde en az 1 saat ara dinlenme verilir; dinlenme çalışma süresinden sayılmaz.</li><li>Dinlenmenin fiilen kullandırıldığı, imzalı bir çizelgeyle gösterilebilmelidir.</li></ul></div>
+ <div class="card"><h3><span class="tag z">Zorunlu</span>Yıllık izin (4857 md. 53–56)</h3><ul><li>1–5 yıl: 14 iş günü · 5–15 yıl: 20 · 15 yıl ve üstü: 26. 18 yaş altı ve 50 yaş üstüne en az 20 gün.</li><li>Hafta tatili ve resmî tatiller izin süresine sayılmaz. İzin bölünebilir; bir bölümü en az 10 gün olmalıdır.</li></ul></div>
+ <div class="card"><h3><span class="tag i">MEB</span>Resmî program</h3><p>Okul öncesi eğitim kurumlarında günde 50’şer dakikalık 6 etkinlik saati esastır; haftalık program okul yönetimince hazırlanıp öğretmenlere imzayla duyurulur. Okul, resmî kayıtlarda bu düzene uygun programı ayrıca tutmaktadır; bu araç uygulama programını ve personel hesaplarını tutar.</p></div>
+</div></section>
+</main>
+
+<script>
+{
+const K='eylul-ik-v3',DAYS=['Pzt','Salı','Çrş','Prş','Cuma'],DAYF=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'],NS=19;
+const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0'),dkey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pd=s=>{if(!s)return null;const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const tl=n=>(Math.round(n*100)/100).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})+' ₺';
+const nf=(n,d=2)=>n.toLocaleString('tr-TR',{maximumFractionDigits:d});
+const uid=()=>Math.random().toString(36).slice(2,8),today=dkey(new Date());
+const tm=s=>{const m=480+30*s;return pad(Math.floor(m/60))+':'+pad(m%60)};
+const HOL=`2026-01-01 Yılbaşı
+2026-03-19 0.5 Ramazan Bayramı arifesi
+2026-03-20 Ramazan Bayramı
+2026-03-21 Ramazan Bayramı
+2026-03-22 Ramazan Bayramı
+2026-04-23 Ulusal Egemenlik ve Çocuk Bayramı
+2026-05-01 Emek ve Dayanışma Günü
+2026-05-19 Gençlik ve Spor Bayramı
+2026-05-26 0.5 Kurban Bayramı arifesi
+2026-05-27 Kurban Bayramı
+2026-05-28 Kurban Bayramı
+2026-05-29 Kurban Bayramı
+2026-05-30 Kurban Bayramı
+2026-07-15 Demokrasi ve Millî Birlik Günü
+2026-08-30 Zafer Bayramı
+2026-10-28 0.5 Cumhuriyet Bayramı arifesi
+2026-10-29 Cumhuriyet Bayramı
+2027-01-01 Yılbaşı
+2027-03-08 0.5 Ramazan Bayramı arifesi
+2027-03-09 Ramazan Bayramı
+2027-03-10 Ramazan Bayramı
+2027-03-11 Ramazan Bayramı
+2027-04-23 Ulusal Egemenlik ve Çocuk Bayramı
+2027-05-01 Emek ve Dayanışma Günü
+2027-05-15 0.5 Kurban Bayramı arifesi
+2027-05-16 Kurban Bayramı
+2027-05-17 Kurban Bayramı
+2027-05-18 Kurban Bayramı
+2027-05-19 Kurban Bayramı / Gençlik ve Spor Bayramı
+2027-07-15 Demokrasi ve Millî Birlik Günü
+2027-08-30 Zafer Bayramı
+2027-10-28 0.5 Cumhuriyet Bayramı arifesi
+2027-10-29 Cumhuriyet Bayramı`;
+/* RESMI_ORANLAR: Ocak/Temmuz güncellemelerinde yalnız bu satır değişir */
+const RATES={ver:'2026-H2',donem:'Temmuz–Aralık 2026',asgB:33030,asgN:28075.5,kats:1.575512,ucret:220.57,yemek:330,sgkYemek:300};
+function defaults(){
+ const T=[['semanur','Semanur Saçu','sinif',1],['nazar','Nazar Bulut','sinif',1],['cansu','Cansu Çiçek','sinif'],['aysenur','Ayşenur Mutluer','ing'],['tore','Töre Kurter','sinif'],['ceren','Ceren Uzlu','ing'],['funda','Funda Alpaslan','sinif'],['asli','Aslı Çalışkan','ing'],['yaren','Yaren Deniz','brans',0,'Müzik'],['oznur','Öznur Günce','brans',0,'Beden eğitimi'],['eylul','Eylül Yılmaz','brans',0,'Resim']]
+  .map(([id,name,role,muaf,brans])=>({id,name,role,muaf:!!muaf,brans:brans||'',atolye:role==='brans',kars:20,ingSaat:15,brut:0,soz:45,giris:'',dog:'',izin:[],yemekKart:role!=='brans',gun:{yaren:[0,1,1,0,0],oznur:[1,1,0,0,0],eylul:[1,1,0,0,0]}[id]||[1,1,1,1,1]}));
+ const C=[{id:'c2',name:'2 Yaş',end:19,sinif:['semanur','nazar'],ing:''},{id:'c3',name:'3 Yaş',end:19,sinif:['cansu'],ing:'aysenur'},{id:'c4',name:'4 Yaş',end:18,sinif:['tore'],ing:'ceren'},{id:'c5',name:'5 Yaş',end:18,sinif:['funda'],ing:'asli'}];
+ const R='rutin',D='ders',TK={c4:'tore',c5:'tore'};
+ const A=[['gelis','Okula geliş ve ön hazırlık',R,'#d7c4ee'],['kahv','Sabah kahvaltısı',R,'#f2dca6'],['yemek','Öğle yemeği – özbakım',R,'#f2dca6'],['uykuh','Uyku hazırlığı',R,'#e2ecc0'],['uyku','Uyku saati',R,'#cbd8bd'],['ikindi','İkindi kahvaltısı',R,'#f6eaa8'],['donus','Eve dönüş hazırlığı',R,'#d7c4ee'],
+  ['serbest','Serbest oyun',D,'#e9edf2'],['ing','İngilizce',D,'#e3c8f2','ING'],['muzik','Müzik',D,'#e6b8a8','yaren'],['beden','Beden eğitimi',D,'#c8d8ee','oznur'],['resim','Resim',D,'#c9cfc4','eylul'],['atolye','Branş atölyesi (piyano/resim/jimnastik)',D,'#e9c79a','BRANS3'],
+  ['drama','Drama',D,'#dccfb2','SINIF',TK],['satranc','Satranç',D,'#bfe8a8','SINIF',TK],['fen','Fen – doğa – deney',D,'#b5e3a0','SINIF',TK],['kodlama','Kodlama',D,'#a8dca0','SINIF',TK],['dans','Dans (halk oyunları)',D,'#e3c29a','SINIF',TK],
+  ['ilkokul','İlkokula hazırlık',D,'#b8e6b0'],['okuma','Okuma-yazmaya hazırlık',D,'#f3e3c0'],['dilil','Dil ve iletişim etkinliği',D,'#f3e3c0'],['erkenmat','Erken matematik',D,'#f0e6cf'],['turkce','Türkçe dil etkinliği',D,'#f3e3c0'],['dilgel','Dil gelişimi',D,'#f3e3c0'],
+  ['cizgi','Çizgi çalışması',D,'#eef0f3'],['sanat','Sanat etkinliği',D,'#f3d5d0'],['hamur','Oyun hamuru saati',D,'#f6d8e6'],['kesme','Kesme-yapıştırma etkinliği',D,'#f6d8e6'],['mandala','Mandala',D,'#f6d8e6'],
+  ['kavram','Kavramlarla düşünme becerisi',D,'#d4e7f2'],['renk','Renk – şekil – sayı',D,'#d4e7f2'],['scamper','Scamper çalışması',D,'#d4e7f2'],['degerler','Değerler eğitimi',D,'#e2ddf2'],['hikaye','Hikâye saati',D,'#e7e0cf'],['kukla','Kukla saati',D,'#e7e0cf'],
+  ['psiko','Psikomotor etkinliği',D,'#cfe3ea'],['denge','Denge oyunları',D,'#cfe3ea'],['koord','Koordinasyon etkinliği',D,'#cfe3ea'],['kuralli','Kurallı oyun',D,'#cfe3ea'],['oyun','Oyun',D,'#e9edf2'],
+  ['animasyon','Animasyon saati',D,'#dde1e6'],['belgesel','Belgesel saati',D,'#dde1e6'],['sinema','Sinema saati',D,'#dde1e6']]
+  .map(([id,name,kind,color,owner,by])=>({id,name,kind,color,owner:owner||'SINIF',by:by?{...by}:{}}));
+ const r23=(a,b)=>['gelis','kahv','kahv',...a,'yemek','yemek','uykuh','uyku','uyku','uyku','uyku','ikindi',...b,'donus'];
+ const r45=(a,b,c)=>['gelis','kahv','kahv',...a,'yemek','yemek',...b,'ikindi',...c,'donus',null];
+ const prog={
+  c2:[r23(['serbest','beden','ing','cizgi'],['kavram','hikaye','ing']),r23(['serbest','kesme','ing','renk'],['beden','muzik','ing']),r23(['serbest','muzik','ing','muzik'],['cizgi','kukla','ing']),r23(['serbest','kavram','ing','renk'],['dilgel','hikaye','ing']),r23(['serbest','psiko','ing','hamur'],['renk','degerler','ing'])],
+  c3:[r23(['serbest','ing','beden','beden'],['ing','ing','degerler']),r23(['serbest','atolye','atolye','atolye'],['ing','ing','ing']),r23(['serbest','dans','ing','ing'],['muzik','muzik','ing']),r23(['serbest','ing','dilil','dilil'],['fen','ing','hikaye']),r23(['serbest','ing','sanat','sanat'],['scamper','ing','satranc'])],
+  c4:[r45(['serbest','fen','ing','ing','mandala'],['beden','beden','resim','resim'],['denge','animasyon']),r45(['serbest','ing','ing','satranc','satranc'],['atolye','atolye','atolye','ing'],['degerler','hamur']),r45(['serbest','ing','okuma','okuma','scamper'],['muzik','muzik','ing','ing'],['koord','animasyon']),r45(['serbest','erkenmat','erkenmat','ing','hikaye'],['ing','ing','turkce','kodlama'],['kodlama','animasyon']),r45(['serbest','sanat','sanat','ing','drama'],['ing','ing','cizgi','cizgi'],['hikaye','hamur'])],
+  c5:[r45(['serbest','cizgi','ing','drama','drama'],['ing','ing','beden','beden'],['okuma','belgesel']),r45(['serbest','okuma','okuma','erkenmat','ing'],['atolye','atolye','atolye','atolye'],['denge','animasyon']),r45(['denge','dans','cizgi','degerler','ing'],['ing','ing','muzik','fen'],['koord','cizgi']),r45(['okuma','okuma','ing','satranc','satranc'],['ing','ing','erkenmat','oyun'],['kuralli','sinema']),r45(['serbest','okuma','okuma','ing','ing'],['ilkokul','ilkokul','ilkokul','ilkokul'],['serbest','animasyon'])]};
+ const ovr={'c4|0|7':'ceren','c4|3|7':'ceren'};
+ const rest={semanur:[10,10,10,10,10],nazar:[12,12,12,12,12],cansu:[10,10,10,10,10],aysenur:[12,12,12,12,12],tore:[10,4,10,10,10],ceren:[12,10,5,4,4],funda:[10,10,10,10,6],asli:[12,4,15,3,10],yaren:[-1,8,8,-1,-1],oznur:[8,8,-1,-1,-1],eylul:[8,8,-1,-1,-1]};
+ return {teachers:T,classes:C,acts:A,prog,ovr,rest,hol:HOL,view:'all',kats:1.575512,gv:15,dv:7.59,ucret:220.57,ek:{},mlog:[],mDays:{},cmt:true,blok:30,bolen:40,asgB:33030,asgN:28075.5,isv:19.75,yemek:330,sgkYemek:300};
+}
+let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!S||!S.teachers){S=defaults();try{const o=JSON.parse(localStorage.getItem('eylul-ik-v2'));if(o&&o.teachers){for(const t of S.teachers){const p=o.teachers.find(x=>x.id===t.id);if(p){t.brut=p.brut;t.giris=p.giris;t.dog=p.dog;t.izin=p.izin||[]}}S.mlog=o.mlog||[];S.mDays=o.mDays||{};S.ek=o.ek||{}}}catch(e){}try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+for(const t of S.teachers)if(t.yemekKart==null)t.yemekKart=t.role!=='brans';
+if(S.rateVer!==RATES.ver){for(const k of ['asgB','asgN','kats','ucret','yemek','sgkYemek'])S[k]=RATES[k];S.rateVer=RATES.ver;save()}
+const T=id=>S.teachers.find(t=>t.id===id),C=id=>S.classes.find(c=>c.id===id),A=id=>S.acts.find(a=>a.id===id);
+const first=id=>(T(id)?.name||'').split(' ')[0];
+function hols(){const m={};for(const l of (S.hol||'').split('\n')){const p=l.trim().split(/\s+/);if(!/^\d{4}-\d\d-\d\d$/.test(p[0]||''))continue;const half=p[1]==='0.5';m[p[0]]={w:half?.5:1,name:p.slice(half?2:1).join(' ')}}return m}
+
+/* ---------- hesap çekirdeği ---------- */
+function resp(cid,d,s){
+ const o=S.ovr[cid+'|'+d+'|'+s];if(o)return[o];
+ const a=A(S.prog[cid]?.[d]?.[s]);if(!a||a.kind==='rutin')return[];
+ const c=C(cid),ow=(a.by&&a.by[cid])||a.owner;
+ if(ow==='SINIF')return c.sinif.slice();
+ if(ow==='ING')return c.ing?[c.ing]:c.sinif.slice();
+ if(ow==='BRANS3')return S.teachers.filter(t=>t.atolye).map(t=>t.id);
+ return T(ow)?[ow]:c.sinif.slice();
+}
+const resting=(t,d,s)=>{const r=S.rest[t]?.[d];return r!=null&&r>=0&&(s===r||s===r+1)};
+function analyse(){
+ const ses={};// tid -> key -> {acts:Set, cls:[]}
+ for(const c of S.classes)for(let d=0;d<5;d++)for(let s=0;s<c.end;s++){
+  const aid=S.prog[c.id]?.[d]?.[s];for(const t of resp(c.id,d,s)){const k=d+'|'+s;((ses[t]=ses[t]||{})[k]=ses[t][k]||{acts:new Set,cls:[]});ses[t][k].acts.add(aid);ses[t][k].cls.push(c.id)}}
+ const bad=new Set(),msgs=[];
+ for(const t in ses)for(const k in ses[t]){const v=ses[t][k],[d,s]=k.split('|').map(Number);
+  if(v.acts.size>1){v.cls.forEach(c=>bad.add(c+'|'+k));msgs.push(`<b>${esc(T(t)?.name)}</b> aynı anda iki farklı derste: ${DAYF[d]} ${tm(s)} – ${v.cls.map(c=>esc(C(c).name)+' ('+esc(A(S.prog[c][d][s])?.name)+')').join(', ')}`)}
+  if(resting(t,d,s)){v.cls.forEach(c=>bad.add(c+'|'+k));msgs.push(`<b>${esc(T(t)?.name)}</b> dinlenme saatinde derste: ${DAYF[d]} ${tm(s)}`)}
+  if(T(t)?.gun&&!T(t).gun[d]){v.cls.forEach(c=>bad.add(c+'|'+k));msgs.push(`<b>${esc(T(t)?.name)}</b> okula gelmediği günde derse yazılmış: ${DAYF[d]} ${tm(s)} – ${v.cls.map(c=>esc(C(c).name)).join(', ')}`)}}
+ const cover=[];
+ for(const c of S.classes)for(let d=0;d<5;d++)for(let s=0;s<c.end;s++){
+  if(!S.prog[c.id]?.[d]?.[s])continue;
+  const r=resp(c.id,d,s),ppl=new Set([...c.sinif,...(c.ing?[c.ing]:[]),...r]);
+  const here=[...ppl].filter(t=>{if(resting(t,d,s)&&!r.includes(t))return false;const v=ses[t]?.[d+'|'+s];if(v&&!v.cls.includes(c.id))return false;return true});
+  if(!here.length){bad.add(c.id+'|'+d+'|'+s);cover.push(`${esc(c.name)}: ${DAYF[d]} ${tm(s)} sınıfta öğretmen kalmıyor`)}}
+ const blocks={};for(const t in ses)blocks[t]=Object.keys(ses[t]).length;
+ return{ses,bad,msgs,cover,blocks};
+}
+const saat=b=>b*S.blok/S.bolen;
+
+/* ---------- sekmeler ---------- */
+function tab(n){document.querySelectorAll('[role=tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===n));document.querySelectorAll('[role=tabpanel]').forEach(p=>p.hidden=p.id!=='p-'+n);render(n)}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){tab(b.dataset.tab);try{history.replaceState(null,'','#'+b.dataset.tab)}catch(x){}}});
+function copyText(t,btn){const o=btn.textContent;navigator.clipboard?.writeText(t).then(()=>{btn.textContent='Kopyalandı';setTimeout(()=>btn.textContent=o,1500)},()=>{btn.textContent='Kopyalanamadı';setTimeout(()=>btn.textContent=o,1500)})}
+
+/* ---------- PROGRAM ---------- */
+function renderProgram(){
+ const v=$('#view');v.innerHTML=`<option value="all">Tüm sınıflar</option>`+S.classes.map(c=>`<option value="c:${c.id}">${esc(c.name)}</option>`).join('')+S.teachers.map(t=>`<option value="t:${t.id}">Öğretmen: ${esc(t.name)}</option>`).join('');
+ v.value=S.view;if(v.value!==S.view)v.value='all';
+ const X=analyse();
+ $('#status').innerHTML=(X.msgs.length||X.cover.length)?`<div class="warn"><b>Kontrol edilmesi gerekenler</b><br>${[...X.msgs,...X.cover].join('<br>')}</div>`:'<div class="ok">Çakışma yok; her blokta sınıfta en az bir öğretmen var.</div>';
+ const head=`<tr><th class="tm">Saat</th>${DAYS.map(d=>`<th>${d}</th>`).join('')}</tr>`;
+ const rut=S.acts.filter(a=>a.kind==='rutin'),drs=S.acts.filter(a=>a.kind!=='rutin');
+ const optHtml=sel=>`<option value="">—</option><optgroup label="Rutin">${rut.map(a=>`<option value="${a.id}"${a.id===sel?' selected':''}>${esc(a.name)}</option>`).join('')}</optgroup><optgroup label="Etkinlik / ders">${drs.map(a=>`<option value="${a.id}"${a.id===sel?' selected':''}>${esc(a.name)}</option>`).join('')}</optgroup>`;
+ let html='';
+ if(v.value.startsWith('t:')){
+  const tid=v.value.slice(2),t=T(tid),ses=X.ses[tid]||{};
+  html=`<div><h3>${esc(t?.name)} <span class="mut" style="font-weight:600;font-size:15px">· haftada ${X.blocks[tid]||0} blok = ${nf(saat(X.blocks[tid]||0))} ders saati</span></h3><div class="scroll"><table class="tt">${head}${Array.from({length:NS},(_,s)=>`<tr><td class="tm">${tm(s)}–${tm(s+1)}</td>${DAYS.map((_,d)=>{const k=d+'|'+s,x=ses[k];if(resting(tid,d,s))return `<td><div class="tcell rest${x?' bad':''}">Dinlenme</div></td>`;if(!x)return '<td></td>';const aid=S.prog[x.cls[0]][d][s];return `<td><div class="tcell${x.acts.size>1?' bad':''}" style="background:${A(aid)?.color||'#eee'}">${esc(A(aid)?.name)}<br><span style="font-weight:600">${x.cls.map(c=>esc(C(c).name)).join(' + ')}</span></div></td>`}).join('')}</tr>`).join('')}</table></div></div>`;
+ }else{
+  const cl=v.value.startsWith('c:')?[C(v.value.slice(2))]:S.classes;
+  html=cl.filter(Boolean).map(c=>`<div><h3>${esc(c.name)} <span class="mut" style="font-weight:600;font-size:15px">· ${c.sinif.map(t=>esc(T(t)?.name)).join(', ')}${c.ing?' · İngilizce: '+esc(T(c.ing)?.name):''}</span></h3><div class="scroll"><table class="tt">${head}${Array.from({length:NS},(_,s)=>`<tr><td class="tm">${tm(s)}–${tm(s+1)}</td>${DAYS.map((_,d)=>{
+   if(s>=c.end)return '<td class="out">Okul çıkışı</td>';
+   const aid=S.prog[c.id]?.[d]?.[s]||'',a=A(aid),r=resp(c.id,d,s);
+   const rs=[...new Set([...c.sinif,...(c.ing?[c.ing]:[])])].filter(t=>resting(t,d,s));
+   const ov=S.ovr[c.id+'|'+d+'|'+s];
+   return `<td class="cell${a?.kind==='rutin'?' rut':''}${X.bad.has(c.id+'|'+d+'|'+s)?' bad':''}"><select data-c="${c.id}" data-d="${d}" data-s="${s}" style="background:${a?.color||'transparent'}" aria-label="${esc(c.name)} ${DAYF[d]} ${tm(s)}">${optHtml(aid)}</select><small>${r.map(first).map(esc).join(', ')}${ov?' (yerine)':''}${rs.length?` <b>Dinlenme: ${rs.map(first).map(esc).join(', ')}</b>`:''}</small></td>`}).join('')}</tr>`).join('')}</table></div></div>`).join('');
+ }
+ $('#progOut').innerHTML=html;
+ const used=S.acts.filter(a=>a.kind!=='rutin'&&S.classes.some(c=>S.prog[c.id]?.some(day=>day.includes(a.id))));
+ $('#dist').innerHTML=`<tr><th>Etkinlik</th>${S.classes.map(c=>`<th class="n">${esc(c.name)}</th>`).join('')}</tr>`+used.map(a=>`<tr><td>${esc(a.name)}</td>${S.classes.map(c=>{const n=S.prog[c.id].reduce((t,day)=>t+day.filter(x=>x===a.id).length,0);return `<td class="n">${n?n+' blok':''}</td>`}).join('')}</tr>`).join('')+`<tr><td><b>Toplam ders bloğu</b></td>${S.classes.map(c=>{const n=S.prog[c.id].reduce((t,day)=>t+day.filter(x=>A(x)?.kind==='ders').length,0);return `<td class="n"><b>${n}</b> (${nf(n*30/60,1)} sa)</td>`}).join('')}</tr>`;
+}
+$('#progOut').addEventListener('change',e=>{const s=e.target.closest('select[data-c]');if(!s)return;S.prog[s.dataset.c][+s.dataset.d][+s.dataset.s]=s.value||null;delete S.ovr[s.dataset.c+'|'+s.dataset.d+'|'+s.dataset.s];save();renderProgram()});
+$('#view').addEventListener('change',e=>{S.view=e.target.value;save();renderProgram()});
+$('#copyProg').addEventListener('click',e=>{let out='';for(const c of S.classes){out+=c.name+'\t'+DAYF.slice(0,5).join('\t')+'\n';for(let s=0;s<c.end;s++)out+=`${tm(s)}-${tm(s+1)}\t`+[0,1,2,3,4].map(d=>{const a=A(S.prog[c.id]?.[d]?.[s]);const r=resp(c.id,d,s);return (a?.name||'')+(r.length&&a?.kind!=='rutin'?' ('+r.map(first).join(', ')+')':'')}).join('\t')+'\n';out+='\n'}copyText(out,e.target)});
+
+/* ---------- EK DERS ---------- */
+function workDays(y,m){const H=hols();let n=0;const d=new Date(y,m,1);while(d.getMonth()===m){const w=d.getDay();if(w>0&&w<6)n+=1-(H[dkey(d)]?.w||0);d.setDate(d.getDate()+1)}return n}
+function teachDays(t,y,m){const H=hols();let n=0;const d=new Date(y,m,1);while(d.getMonth()===m){const w=(d.getDay()+6)%7;if(w<5&&(t.gun||[1,1,1,1,1])[w]&&!(H[dkey(d)]?.w===1))n++;d.setDate(d.getDate()+1)}return n}
+function renderEk(){
+ if(!S.ekAy)S.ekAy=today.slice(0,7);$('#ekAy').value=S.ekAy;
+ const[y,m]=S.ekAy.split('-').map(Number),wd=workDays(y,m-1);
+ if(S.ekHaftaAy!==S.ekAy){S.ekHafta=Math.round(wd/5*10)/10;S.ekHaftaAy=S.ekAy}
+ $('#ekHafta').value=S.ekHafta;$('#ekHaftaNot').textContent=`Bu ayda resmî tatiller düşülünce ${wd} iş günü var (${nf(wd/5,1)} hafta). Okulun kapalı olduğu ara tatil günlerini hafta sayısından düşün.`;
+ for(const k of ['asgB','asgN','isv','ucret','kats','gv','dv','yemek'])$('#'+(k==='ucret'?'ekUcret':k==='kats'?'katsayi':k)).value=S[k];
+ $('#yemekNot').textContent=S.yemek>330?'Günlük 330 ₺’yi (KDV dahil) aşan kısım gelir vergisi, damga vergisi ve SGK primine tabidir.':'2026’da kartla verilen yemekte günlük 330 ₺’ye kadar (KDV dahil) gelir ve damga vergisi istisnası, 17 Nisan 2026’dan beri günlük 300 ₺’ye kadar SGK istisnası var. İstisna yalnız fiilen çalışılan günler için geçerlidir; izinli ve raporlu günler düşülür.';
+ $('#rateNot').textContent=RATES.donem+' (asgari ücret, katsayı, yemek istisnası)';
+ const X=analyse();let tN=0,tM=0,tY=0,tE=0,tC=0,rows='';
+ for(const t of S.teachers){
+  const b=X.blocks[t.id]||0,gercek=saat(b),esas=t.role==='ing'?(+t.ingSaat||15):gercek,e=S.ek[t.id]||{};
+  const hek=t.muaf?0:Math.max(0,esas-(+t.kars||20)),il=+e.il||0,ex=+e.ex||0,ay=t.muaf?0:Math.max(0,hek*S.ekHafta+il-ex);
+  const eb=ay*S.ucret,sgk=eb*.15,gv=(eb-sgk)*S.gv/100,dv=eb*S.dv/1000,en=eb-sgk-gv-dv;
+  const gun=t.yemekKart?Math.max(0,teachDays(t,y,m-1)-(+e.eksik||0)):0,yb=gun*S.yemek;
+  const net=S.asgN+en+yb,cost=S.asgB*(1+S.isv/100)+eb*(1+S.isv/100)+yb;
+  tN+=net;tM+=S.asgN;tE+=en;tY+=yb;tC+=cost;
+  const rol={sinif:'Sınıf',ing:'İngilizce',brans:'Branş'+(t.brans?' – '+t.brans:'')}[t.role]||'';
+  rows+=`<tr><td><b>${esc(t.name)}</b><br><span class="mut small">${esc(rol)}</span></td><td class="n">${nf(gercek)}${t.role==='ing'?`<br><span class="mut small">esas ${nf(esas)}</span>`:''}</td><td class="n">${tl(S.asgN)}</td><td class="n">${t.muaf?'<span class="mut">hesaplanmaz</span>':nf(hek)}</td><td class="n"><input type="number" data-ek="${t.id}|il" value="${il}" style="width:64px;text-align:right"${t.muaf?' disabled':''}> / <input type="number" data-ek="${t.id}|ex" value="${ex}" style="width:64px;text-align:right"${t.muaf?' disabled':''}></td><td class="n">${nf(ay,1)} sa<br><span class="mut small">${tl(eb)} brüt</span></td><td class="n">${tl(en)}</td><td class="n">${t.yemekKart?`${gun} gün <input type="number" data-ek="${t.id}|eksik" value="${+e.eksik||0}" title="İzinli / raporlu gün" style="width:56px;text-align:right">`:'<span class="mut">verilmiyor</span>'}</td><td class="n">${tl(yb)}</td><td class="n"><b>${tl(net)}</b></td><td class="n">${tl(cost)}</td></tr>`;
+ }
+ $('#ekTbl').innerHTML=`<thead><tr><th>Öğretmen</th><th class="n">Haftalık ders saati</th><th class="n">1 · Maaş (net asgari)</th><th class="n">Haftalık ek ders</th><th class="n">İlave / girilmeyen saat</th><th class="n">2 · Aylık ek ders</th><th class="n">Ek ders net</th><th class="n">Yemek günü / izinli gün</th><th class="n">3 · Yemek kartı</th><th class="n">Eline geçen</th><th class="n">İşverene maliyet</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td><b>Toplam</b></td><td></td><td class="n"><b>${tl(tM)}</b></td><td></td><td></td><td></td><td class="n"><b>${tl(tE)}</b></td><td></td><td class="n"><b>${tl(tY)}</b></td><td class="n"><b>${tl(tN)}</b></td><td class="n"><b>${tl(tC)}</b></td></tr></tfoot>`;
+ $('#ekTop').textContent=tl(tN);$('#ekTop2').innerHTML=`<table><tr><td>1 · Maaş karşılığı (net asgari)</td><td class="n">${tl(tM)}</td></tr><tr><td>2 · Ek ders (net)</td><td class="n">${tl(tE)}</td></tr><tr><td>3 · Yemek kartı</td><td class="n">${tl(tY)}</td></tr><tr><td><b>İşverene toplam maliyet</b></td><td class="n"><b>${tl(tC)}</b></td></tr></table>`;
+}
+$('#p-ekders').addEventListener('change',e=>{
+ const el=e.target,id=el.id,map={ekUcret:'ucret',katsayi:'kats',ekHafta:'ekHafta',asgB:'asgB',asgN:'asgN',isv:'isv',gv:'gv',dv:'dv',yemek:'yemek'};
+ if(el.dataset.ek){const[t,f]=el.dataset.ek.split('|');S.ek[t]=S.ek[t]||{};S.ek[t][f]=+el.value||0}
+ else if(id==='ekAy')S.ekAy=el.value||today.slice(0,7);else if(map[id])S[map[id]]=+el.value;
+ save();renderEk()});
+$('#emsal').addEventListener('click',()=>{S.ucret=Math.round(140*S.kats*100)/100;save();renderEk()});
+$('#copyEk').addEventListener('click',e=>{const r=[...$('#ekTbl').rows].map(tr=>[...tr.cells].map(td=>td.querySelector('input')?.value??td.innerText.replace(/\n/g,' ')).join('\t')).join('\n');copyText(`Ek ders – ${S.ekAy}\n`+r,e.target)});
+
+/* ---------- DİNLENME ---------- */
+function renderRest(){
+ const X=analyse(),warn=[...X.msgs.filter(m=>m.includes('dinlenme')),...X.cover];
+ $('#restWarn').innerHTML=warn.length?`<div class="warn">${warn.join('<br>')}</div>`:'<div class="ok">Her öğretmenin dinlenmesi ders saatine denk gelmiyor ve dinlenme sırasında sınıfta öğretmen kalıyor.</div>';
+ const opt=v=>`<option value="-1"${v<0||v==null?' selected':''}>—</option>`+Array.from({length:NS-1},(_,s)=>`<option value="${s}"${v===s?' selected':''}>${tm(s)}–${tm(s+2)}</option>`).join('');
+ $('#restTbl').innerHTML=`<thead><tr><th>Öğretmen</th>${DAYF.slice(0,5).map(d=>`<th>${d}</th>`).join('')}</tr></thead><tbody>${S.teachers.map(t=>`<tr><td><b>${esc(t.name)}</b></td>${[0,1,2,3,4].map(d=>{const has=(t.gun||[1,1,1,1,1])[d];return `<td><select data-r="${t.id}|${d}" aria-label="${esc(t.name)} ${DAYF[d]}">${opt(S.rest[t.id]?.[d])}</select>${has?'':'<br><span class="mut small">okulda değil</span>'}</td>`}).join('')}</tr>`).join('')}</tbody>`;
+}
+$('#p-dinlenme').addEventListener('change',e=>{const r=e.target.dataset.r;if(!r)return;const[t,d]=r.split('|');S.rest[t]=S.rest[t]||[-1,-1,-1,-1,-1];S.rest[t][+d]=+e.target.value;save();renderRest()});
+$('#copyRest').addEventListener('click',e=>copyText('Öğretmen\t'+DAYF.slice(0,5).join('\t')+'\n'+S.teachers.map(t=>t.name+'\t'+[0,1,2,3,4].map(d=>{const r=S.rest[t.id]?.[d];return r>=0?tm(r)+'-'+tm(r+2):''}).join('\t')).join('\n'),e.target));
+
+/* ---------- MESAİ ---------- */
+const mins=s=>{if(!s)return null;const[a,b]=s.split(':').map(Number);return a*60+b};
+const mola=g=>g<=0?0:g<=240?15:g<=450?30:60;
+function monday(d){const x=new Date(d);x.setDate(x.getDate()-((x.getDay()+6)%7));return x}
+function renderMesai(){
+ $('#mPers').innerHTML=S.teachers.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('');
+ if(!S.mP||!T(S.mP))S.mP=S.teachers[0]?.id;$('#mPers').value=S.mP;
+ if(!S.mW)S.mW=dkey(monday(new Date()));$('#mHafta').value=S.mW;
+ const t=T(S.mP);if(!t)return;$('#mBrut').value=t.brut||'';$('#mSoz').value=t.soz??45;
+ const key=S.mP+'|'+S.mW,H=hols();
+ const days=S.mDays[key]||(S.mDays[key]=DAYF.map((_,i)=>i<5?{g:'08:00',c:'17:30',m:''}:{g:'',c:'',m:''}));
+ const w0=pd(S.mW);let tot=0,ub=0,long=[];
+ const rows=days.map((d,i)=>{const dt=new Date(w0);dt.setDate(dt.getDate()+i);const hk=H[dkey(dt)];const g=mins(d.g),c=mins(d.c);const gross=(g!=null&&c!=null&&c>g)?c-g:0;const ml=d.m===''?mola(gross):+d.m;const net=Math.max(0,gross-ml)/60;
+  if(hk&&hk.w===1&&net>0)ub++;else tot+=net;if(net>11)long.push(DAYF[i]);
+  return `<tr><td>${DAYF[i]}<br><span class="mut small">${dt.toLocaleDateString('tr-TR')}${hk?' · '+esc(hk.name):''}</span></td><td><input type="time" data-m="${i}|g" value="${esc(d.g)}"></td><td><input type="time" data-m="${i}|c" value="${esc(d.c)}"></td><td><input type="number" data-m="${i}|m" value="${esc(d.m)}" placeholder="${mola(gross)}" style="width:70px"></td><td class="n">${nf(net)} sa</td></tr>`});
+ $('#mTbl').innerHTML=`<tr><th>Gün</th><th>Giriş</th><th>Çıkış</th><th>Dinlenme (dk)</th><th class="n">Net</th></tr>`+rows.join('');
+ const soz=+t.soz||45,brut=+t.brut||0,sh=brut/225,fsc=Math.max(0,Math.min(tot,45)-soz),fc=Math.max(0,tot-45),ucr=fsc*sh*1.25+fc*sh*1.5+ub*brut/30;
+ const yil=S.mW.slice(0,4),yFc=S.mlog.filter(r=>r.p===S.mP&&r.w.slice(0,4)===yil&&r.w!==S.mW).reduce((s,r)=>s+r.fc+r.fsc,0)+fc+fsc;
+ S.mCur={p:S.mP,w:S.mW,tot,fsc,fc,ub,ucr};
+ $('#mRes').innerHTML=`<div class="mut">Bu hafta fazla mesai ücreti (brüt)</div><div class="big">${brut?tl(ucr):'Ücret girin'}</div>
+ <table style="margin-top:12px"><tr><td>Toplam net çalışma</td><td class="n">${nf(tot)} sa</td></tr><tr><td>Fazla sürelerle çalışma (×1,25)</td><td class="n">${nf(fsc)} sa</td></tr><tr><td>Fazla çalışma, 45 saat üstü (×1,5)</td><td class="n">${nf(fc)} sa</td></tr><tr><td>Resmî tatilde çalışılan gün</td><td class="n">${ub} gün</td></tr><tr><td>Saat ücreti (brüt ÷ 225)</td><td class="n">${tl(sh)}</td></tr><tr><td>${yil} yılı toplam fazla mesai</td><td class="n" style="color:${yFc>270?'var(--bad)':'inherit'}">${nf(yFc,1)} / 270 sa</td></tr></table>
+ ${long.length?`<div class="warn">Günlük 11 saat aşılmış: ${long.join(', ')}.</div>`:''}${yFc>270?'<div class="warn">Yıllık 270 saat sınırı aşılıyor.</div>':''}
+ <button class="pri" id="mKaydet" style="margin-top:12px">Bu haftayı kaydet</button>`;
+ $('#mLog').innerHTML=`<thead><tr><th>Personel</th><th>Hafta</th><th class="n">Çalışma</th><th class="n">×1,25</th><th class="n">×1,5</th><th class="n">Tatil günü</th><th class="n">Ücret</th><th></th></tr></thead><tbody>${S.mlog.map((r,i)=>`<tr><td>${esc(T(r.p)?.name||'—')}</td><td>${pd(r.w).toLocaleDateString('tr-TR')}</td><td class="n">${nf(r.tot)}</td><td class="n">${nf(r.fsc)}</td><td class="n">${nf(r.fc)}</td><td class="n">${r.ub}</td><td class="n">${tl(r.ucr)}</td><td><button class="x" data-ml="${i}">Sil</button></td></tr>`).join('')||'<tr><td colspan="8" class="mut">Kayıt yok.</td></tr>'}</tbody>`;
+}
+$('#p-mesai').addEventListener('change',e=>{const el=e.target;
+ if(el.id==='mPers')S.mP=el.value;else if(el.id==='mHafta'){if(el.value)S.mW=dkey(monday(pd(el.value)))}else if(el.id==='mBrut')T(S.mP).brut=+el.value;else if(el.id==='mSoz')T(S.mP).soz=+el.value;
+ else if(el.dataset.m){const[i,f]=el.dataset.m.split('|');S.mDays[S.mP+'|'+S.mW][+i][f]=el.value}
+ save();renderMesai()});
+$('#p-mesai').addEventListener('click',e=>{if(e.target.id==='mKaydet'){S.mlog=S.mlog.filter(r=>!(r.p===S.mCur.p&&r.w===S.mCur.w));S.mlog.push({...S.mCur});S.mlog.sort((a,b)=>a.w<b.w?-1:1);save();renderMesai()}
+ if(e.target.dataset.ml){S.mlog.splice(+e.target.dataset.ml,1);save();renderMesai()}});
+$('#copyM').addEventListener('click',e=>copyText([...$('#mLog').rows].map(tr=>[...tr.cells].slice(0,7).map(td=>td.textContent).join('\t')).join('\n'),e.target));
+
+/* ---------- İZİN ---------- */
+function isWork(d){const w=d.getDay();if(w===0)return 0;if(w===6&&!S.cmt)return 0;return 1-(hols()[dkey(d)]?.w||0)}
+function countDays(a,b){let n=0;const d=pd(a),e=pd(b);if(!d||!e||e<d)return 0;while(d<=e){n+=isWork(d);d.setDate(d.getDate()+1)}return n}
+function years(a,b){if(!a||!b)return 0;let y=b.getFullYear()-a.getFullYear();if(b.getMonth()<a.getMonth()||(b.getMonth()===a.getMonth()&&b.getDate()<a.getDate()))y--;return Math.max(0,y)}
+function renderIzin(){
+ $('#iPers').innerHTML=S.teachers.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('');
+ if(!S.iP||!T(S.iP))S.iP=S.teachers[0]?.id;$('#iPers').value=S.iP;const t=T(S.iP);if(!t)return;
+ t.izin=t.izin||[];$('#iGiris').value=t.giris||'';$('#iDog').value=t.dog||'';if(!S.iT)S.iT=today;$('#iTar').value=S.iT;$('#iCmt').checked=!!S.cmt;
+ const g=pd(t.giris),Tt=pd(S.iT),k=years(g,Tt),age=t.dog?years(pd(t.dog),Tt):null;
+ let hak=k<1?0:k<=5?14:k<15?20:26;const yasEk=hak>0&&age!=null&&(age<18||age>=50)&&hak<20;if(yasEk)hak=20;
+ let start=null,end=null;if(g&&k>=1){start=new Date(g);start.setFullYear(g.getFullYear()+k);end=new Date(start);end.setFullYear(start.getFullYear()+1);end.setDate(end.getDate()-1)}
+ const kul=t.izin.filter(r=>r.tur==='Yıllık izin'&&start&&pd(r.a)>=start&&pd(r.a)<=end).reduce((s,r)=>s+countDays(r.a,r.b),0),kalan=hak-kul;
+ let next=null;if(g){next=new Date(g);next.setFullYear(g.getFullYear()+k+1)}
+ $('#iRes').innerHTML=g?`<div class="mut">Kalan yıllık izin (bu hizmet yılı)</div><div class="big" style="color:${kalan<0?'var(--bad)':'var(--acc)'}">${nf(kalan)} gün</div>
+ <table style="margin-top:12px"><tr><td>Kıdem</td><td class="n">${k} yıl</td></tr><tr><td>Yıllık hak</td><td class="n">${hak} iş günü${yasEk?' (yaş kuralı)':''}</td></tr><tr><td>Bu dönemde kullanılan</td><td class="n">${nf(kul)} gün</td></tr><tr><td>Hizmet yılı</td><td class="n">${start?start.toLocaleDateString('tr-TR')+' – '+end.toLocaleDateString('tr-TR'):'—'}</td></tr><tr><td>Sonraki hak ediş</td><td class="n">${next.toLocaleDateString('tr-TR')}</td></tr></table>
+ ${k<1?'<div class="warn">Bir yıllık çalışma dolmadığı için yıllık izin hakkı henüz doğmadı.</div>':''}${kalan<0?'<div class="warn">Hakkın üzerinde izin kullanılmış.</div>':''}`:'<div class="mut">Hesap için işe giriş tarihini girin.</div>';
+ $('#iLog').innerHTML=`<thead><tr><th>Tür</th><th>Başlangıç</th><th>Bitiş</th><th class="n">İş günü</th><th></th></tr></thead><tbody>${t.izin.map((r,i)=>`<tr><td>${esc(r.tur)}</td><td>${pd(r.a).toLocaleDateString('tr-TR')}</td><td>${pd(r.b).toLocaleDateString('tr-TR')}</td><td class="n">${nf(countDays(r.a,r.b))}</td><td><button class="x" data-il="${i}">Sil</button></td></tr>`).join('')||'<tr><td colspan="5" class="mut">İzin kaydı yok.</td></tr>'}</tbody>`;
+ const a=$('#iBas').value,b=$('#iBit').value;$('#iOn').textContent=a&&b?`Seçilen aralık: ${nf(countDays(a,b))} iş günü (Pazar${S.cmt?'':', Cumartesi'} ve resmî tatiller hariç).`:'';
+ dOut();
+}
+function dOut(){const a=$('#dBas').value,n=+$('#dGun').value;if(!a||!n){$('#dOut').textContent='';return}const d=pd(a);let c=0,last=null;while(c<n){const w=isWork(d);if(w>0){c+=w;last=new Date(d)}d.setDate(d.getDate()+1)}while(isWork(d)<1)d.setDate(d.getDate()+1);$('#dOut').textContent=`Son izin günü ${last.toLocaleDateString('tr-TR')} · işbaşı ${d.toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}`}
+$('#p-izin').addEventListener('change',e=>{const el=e.target,t=T(S.iP);
+ if(el.id==='iPers')S.iP=el.value;else if(el.id==='iGiris')t.giris=el.value;else if(el.id==='iDog')t.dog=el.value;else if(el.id==='iTar')S.iT=el.value||today;else if(el.id==='iCmt')S.cmt=el.checked;
+ save();renderIzin()});
+$('#p-izin').addEventListener('input',e=>{if(e.target.id==='dGun'||e.target.id==='dBas')dOut()});
+$('#p-izin').addEventListener('click',e=>{const t=T(S.iP);
+ if(e.target.id==='iEkle'){const a=$('#iBas').value,b=$('#iBit').value||a;if(!a)return;t.izin.push({a,b,tur:$('#iTur').value});t.izin.sort((x,y)=>x.a<y.a?-1:1);save();renderIzin()}
+ if(e.target.dataset.il){t.izin.splice(+e.target.dataset.il,1);save();renderIzin()}});
+
+/* ---------- AYARLAR ---------- */
+function renderSettings(){
+ const tOpt=(sel,extra)=>extra+S.teachers.map(t=>`<option value="${t.id}"${t.id===sel?' selected':''}>${esc(t.name)}</option>`).join('');
+ $('#tTeach').innerHTML=`<tr><th>Ad soyad</th><th>Görev</th><th>Branş</th><th class="n">Maaş karşılığı</th><th class="n">İngilizce esas saat</th><th>Atölye</th><th>Ek ders hesaplanmaz</th><th>Yemek kartı</th><th>Okula geldiği günler</th><th></th></tr>`+S.teachers.map((t,i)=>`<tr><td><input data-p="teachers|${i}|name" value="${esc(t.name)}"></td><td><select data-p="teachers|${i}|role">${[['sinif','Sınıf öğretmeni'],['ing','İngilizce öğretmeni'],['brans','Branş öğretmeni']].map(([v,l])=>`<option value="${v}"${t.role===v?' selected':''}>${l}</option>`).join('')}</select></td><td><input data-p="teachers|${i}|brans" value="${esc(t.brans)}" style="width:130px"></td><td class="n"><input class="num" type="number" data-p="teachers|${i}|kars" value="${esc(t.kars)}"></td><td class="n"><input class="num" type="number" data-p="teachers|${i}|ingSaat" value="${esc(t.ingSaat)}"${t.role==='ing'?'':' disabled'}></td><td><input type="checkbox" style="min-height:auto" data-p="teachers|${i}|atolye"${t.atolye?' checked':''}></td><td><input type="checkbox" style="min-height:auto" data-p="teachers|${i}|muaf"${t.muaf?' checked':''}></td><td><input type="checkbox" style="min-height:auto" data-p="teachers|${i}|yemekKart"${t.yemekKart?' checked':''}></td><td style="white-space:nowrap">${DAYS.map((d,j)=>`<label style="font-size:12px;margin-right:4px"><input type="checkbox" style="min-height:auto" data-p="teachers|${i}|gun|${j}"${(t.gun||[1,1,1,1,1])[j]?' checked':''}>${d}</label>`).join('')}</td><td><button class="x" data-del="teachers|${i}">Sil</button></td></tr>`).join('');
+ $('#tClass').innerHTML=`<tr><th>Sınıf</th><th>Sınıf öğretmeni 1</th><th>Sınıf öğretmeni 2</th><th>İngilizce öğretmeni</th><th>Çıkış</th></tr>`+S.classes.map((c,i)=>`<tr><td><input data-p="classes|${i}|name" value="${esc(c.name)}"></td><td><select data-p="classes|${i}|s0">${tOpt(c.sinif[0],'<option value="">—</option>')}</select></td><td><select data-p="classes|${i}|s1">${tOpt(c.sinif[1],'<option value="">—</option>')}</select></td><td><select data-p="classes|${i}|ing">${tOpt(c.ing,'<option value="">—</option>')}</select></td><td><select data-p="classes|${i}|end"><option value="18"${c.end===18?' selected':''}>17:00</option><option value="19"${c.end===19?' selected':''}>17:30</option></select></td></tr>`).join('');
+ const own=(v,extra)=>`<option value="SINIF"${v==='SINIF'?' selected':''}>Sınıf öğretmeni</option><option value="ING"${v==='ING'?' selected':''}>İngilizce öğretmeni</option><option value="BRANS3"${v==='BRANS3'?' selected':''}>Atölye öğretmenleri</option>`+S.teachers.map(t=>`<option value="${t.id}"${t.id===v?' selected':''}>${esc(t.name)}</option>`).join('');
+ $('#tAct').innerHTML=`<tr><th>Etkinlik</th><th>Tür</th><th>Yürüten</th>${S.classes.map(c=>`<th>${esc(c.name)}</th>`).join('')}<th></th></tr>`+S.acts.map((a,i)=>`<tr><td><input data-p="acts|${i}|name" value="${esc(a.name)}" style="border-left:8px solid ${a.color}"></td><td><select data-p="acts|${i}|kind"><option value="ders"${a.kind==='ders'?' selected':''}>Ders</option><option value="rutin"${a.kind==='rutin'?' selected':''}>Rutin</option></select></td><td>${a.kind==='rutin'?'<span class="mut small">—</span>':`<select data-p="acts|${i}|owner">${own(a.owner)}</select>`}</td>${S.classes.map(c=>`<td>${a.kind==='rutin'?'':`<select data-p="acts|${i}|by|${c.id}"><option value="">Varsayılan</option>${own(a.by?.[c.id])}</select>`}</td>`).join('')}<td><button class="x" data-del="acts|${i}">Sil</button></td></tr>`).join('');
+ $('#hol').value=S.hol;
+}
+$('#p-ayar').addEventListener('change',e=>{
+ const el=e.target;if(el.id==='hol'){S.hol=el.value;save();return}
+ const p=el.dataset.p;if(!p)return;const k=p.split('|'),o=S[k[0]][+k[1]];
+ if(k[2]==='gun'){o.gun=o.gun||[1,1,1,1,1];o.gun[+k[3]]=el.checked?1:0}
+ else if(k[2]==='by'){o.by=o.by||{};if(el.value)o.by[k[3]]=el.value;else delete o.by[k[3]]}
+ else if(k[2]==='s0'||k[2]==='s1'){o.sinif[k[2]==='s0'?0:1]=el.value;o.sinif=o.sinif.filter(Boolean)}
+ else if(k[2]==='end')o.end=+el.value;
+ else if(el.type==='checkbox')o[k[2]]=el.checked;
+ else o[k[2]]=el.type==='number'?+el.value:el.value;
+ save();renderSettings()});
+$('#p-ayar').addEventListener('click',e=>{
+ const d=e.target.dataset.del;if(d){const[a,i]=d.split('|');S[a].splice(+i,1);save();renderSettings();return}
+ if(e.target.id==='addTeach'){S.teachers.push({id:'t'+uid(),name:'Yeni öğretmen',role:'sinif',muaf:false,brans:'',atolye:false,kars:20,ingSaat:15,brut:0,soz:45,giris:'',dog:'',izin:[],gun:[1,1,1,1,1],yemekKart:true});save();renderSettings()}
+ if(e.target.id==='addAct'){S.acts.push({id:'a'+uid(),name:'Yeni etkinlik',kind:'ders',color:'#e9edf2',owner:'SINIF',by:{}});save();renderSettings()}
+ if(e.target.id==='reset'){const keep={mlog:S.mlog,mDays:S.mDays,izin:Object.fromEntries(S.teachers.map(t=>[t.id,[t.giris,t.dog,t.izin,t.brut]]))};S=defaults();S.mlog=keep.mlog;S.mDays=keep.mDays;for(const t of S.teachers){const v=keep.izin[t.id];if(v){[t.giris,t.dog,t.izin,t.brut]=v}}save();renderSettings()}
+});
+
+function render(n){({program:renderProgram,ekders:renderEk,dinlenme:renderRest,mesai:renderMesai,izin:renderIzin,ayar:renderSettings}[n]||(()=>{}))()}
+$('#dBas').value=today;
+const h0=(location.hash||'').slice(1);tab(['program','ekders','dinlenme','mesai','izin','ayar','mevzuat'].includes(h0)?h0:'program');
+}
+</script>
+</body>
+</html>
