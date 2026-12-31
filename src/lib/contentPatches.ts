@@ -186,6 +186,14 @@ export const CONTENT_PATCHES: Patch[] = [
     },
   },
   {
+    // Kayıt sayfası: dönem başlığı ve "erken kayıt" ifadesi (Aralık sonu)
+    id: '2026-12-kayitlar-devam-ediyor',
+    replacements: [
+      ['2026 - 2027 Dönemi Ön Kayıtları Başladı', '2026-2027 Dönemi Kayıtlarımız Devam Ediyor'],
+      ['Sınıf kontenjanlarımız sınırlıdır. Erken kayıt avantajlarını kaçırmayın.', 'Sınıf kontenjanlarımız sınırlıdır.'],
+    ],
+  },
+  {
     // YouTube kanal adresinin sonundaki "4976" eksikti
     id: '2026-12-youtube-adresi',
     replacements: [],

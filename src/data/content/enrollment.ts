@@ -1,11 +1,17 @@
 /** Kayıt ve Başvuru içeriği */
 export const enrollmentContent = {
   header: {
-    badge: '2026 - 2027 Dönemi Ön Kayıtları Başladı',
+    badge: '2026-2027 Dönemi Kayıtlarımız Devam Ediyor',
     title: 'Kayıt ve Başvuru',
     subtitle: "Eylül'de Yeni Bir Başlangıç",
     description:
       'Eylül Çocuk Akademisi ailesine adım atmak için ilk adımı bugün atın. Çocuğunuzun bireysel gelişim hızına saygı duyan, sevgi temelli ve modern öğrenme ortamımızda yerinizi erken kayıt imkanlarıyla ayırtabilirsiniz.',
+  },
+  playGroup: {
+    title: 'Ücretsiz Oyun Grubu:',
+    text: '24 ay ve üzeri çocuklar için her ay yeni grup açıyoruz. Tarihler ve kontenjan için bize',
+    linkText: "WhatsApp'tan yazabilirsiniz.",
+    whatsappMessage: 'Merhaba, ücretsiz oyun grubu için tarih ve kontenjan bilgisi almak istiyorum.',
   },
   steps: [
     { id: 'step-1', stepNumber: '01', title: 'Başvuru Formu', description: 'Ön başvuru formunu doldurun, koordinatörümüz en kısa sürede sizinle iletişime geçsin.', link: '#basvuru-formu' },
@@ -23,7 +29,7 @@ export const enrollmentContent = {
     photoBadge: 'Doğayla İç İçe Öğrenme',
   },
   notice: {
-    text: 'Sınıf kontenjanlarımız sınırlıdır. Erken kayıt avantajlarını kaçırmayın.',
+    text: 'Sınıf kontenjanlarımız sınırlıdır.',
     badge: 'Butik Sınıflar (Maks. 14 Çocuk)',
   },
   quickCall: {

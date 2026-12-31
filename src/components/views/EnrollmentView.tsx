@@ -10,12 +10,15 @@ import { list, hasLink } from '@/lib/content';
 
 interface EnrollmentViewProps {
   data: EnrollmentPageData;
+  whatsappNumber?: string;
 }
 
 const STEP_ICONS = ['assignment', 'school', 'verified'];
 
-export const EnrollmentView: React.FC<EnrollmentViewProps> = ({ data }) => {
-  const { header, steps, scheduleTourCard, faq, notice, quickCall, faqTitle } = data;
+export const EnrollmentView: React.FC<EnrollmentViewProps> = ({ data, whatsappNumber }) => {
+  const { header, steps, scheduleTourCard, faq, notice, quickCall, faqTitle, playGroup } = data;
+  const waDigits = (whatsappNumber || '').replace(/[^0-9]/g, '');
+  const playGroupHref = waDigits ? `https://wa.me/${waDigits}?text=${encodeURIComponent(playGroup?.whatsappMessage || '')}` : '';
 
   const [parentName, setParentName] = useState('');
   const [parentPhone, setParentPhone] = useState('');
@@ -65,6 +68,32 @@ export const EnrollmentView: React.FC<EnrollmentViewProps> = ({ data }) => {
               {header?.description}
             </p>
           </div>
+
+          {/* Ücretsiz Oyun Grubu bilgi kutusu: WhatsApp bağlantısı whatsapp_click olayını link_location=kayit_oyun_grubu ile gönderir */}
+          {playGroup?.text && (
+            <div className="relative z-10 mt-6 max-w-3xl rounded-lg border border-secondary-container/40 bg-secondary-fixed/40 px-5 py-4 flex items-start gap-3" data-purpose="play-group-info">
+              <span className="material-symbols-outlined text-secondary-container text-2xl flex-shrink-0" style={{ fontVariationSettings: "'FILL' 1" }}>
+                toys
+              </span>
+              <p className="font-body-md text-body-md text-primary leading-relaxed">
+                <strong className="font-bold">{playGroup.title}</strong>{' '}
+                {playGroup.text}{' '}
+                {playGroupHref && playGroup.linkText ? (
+                  <a
+                    href={playGroupHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-location="kayit_oyun_grubu"
+                    className="font-bold underline decoration-secondary-container underline-offset-2 hover:text-secondary-container"
+                  >
+                    {playGroup.linkText}
+                  </a>
+                ) : (
+                  playGroup.linkText
+                )}
+              </p>
+            </div>
+          )}
 
           {/* 3-Step Enrollment Flow */}
           <div className="relative z-10 mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">

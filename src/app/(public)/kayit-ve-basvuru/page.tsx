@@ -12,5 +12,6 @@ export const revalidate = 0;
 export default async function EnrollmentPage() {
   const enrollmentData = await db.getEnrollmentPage();
 
-  return <EnrollmentView data={enrollmentData} />;
+  const settings = await db.getSiteSettings();
+  return <EnrollmentView data={enrollmentData} whatsappNumber={settings?.whatsappNumber} />;
 }
